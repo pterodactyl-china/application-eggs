@@ -5,12 +5,13 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-02T14:40:58+00:00",
-    "name": "Elasticsearch",
+    "name": "Elasticsearch 搜索引擎",
+    "name_en": "Elasticsearch",
     "author": "dominic@stilma.net",
-    "description": "Elasticsearch is a distributed, RESTful search and analytics engine capable of addressing a growing number of use cases. As the heart of the Elastic Stack, it centrally stores your data for lightning fast search, fine‑tuned relevancy, and powerful analytics that scale with ease.",
+    "description": "Elasticsearch 是分布式 RESTful 搜索与分析引擎，作为 Elastic Stack 的核心，集中存储数据以提供高速搜索、相关性调优与可扩展分析。",
     "features": null,
     "docker_images": {
-        "ghcr.io/pterodactyl/yolks:debian_bookworm": "ghcr.io/pterodactyl/yolks:debian_bookworm"
+        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": "./bin/elasticsearch -E network.host=0.0.0.0 -E http.port={{SERVER_PORT}} -E discovery.type={{DISCOVERY_SEED_HOSTS}}",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "container": "ghcr.io/pterodactyl/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/installers:debian",
             "entrypoint": "bash",
             "script": "#!/bin/bash\r\n# Elasticsearch Installation Script\r\n#\r\n# Server Files: /mnt/server\r\n\r\n## Install Requirements\r\n\r\ncd /mnt/server\r\n\r\n## Install Elasticsearch\r\nARCH=$([[ \"$(uname -m)\" == \"x86_64\" ]] \u0026\u0026 echo \"x86_64\" || echo \"aarch64\")\r\ncurl -sSL -o elasticsearch.tar.gz https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-$VERSION-linux-${ARCH}.tar.gz\r\n\r\ntar -zxf  elasticsearch.tar.gz --directory /mnt/server\r\nmv elasticsearch*/* /mnt/server\r\nrm  elasticsearch.tar.gz\r\nrm -R elasticsearch-*\r\n\r\n## Finish command\r\necho \"All done! Just start it up :)\""
         }
     },
     "variables": [
         {
-            "name": "Discovery Seed Hosts",
-            "description": "Please keep default if you are unsure.",
+            "name": "发现种子宿主",
+            "description": "如果不确定，请保持默认设置。",
             "env_variable": "DISCOVERY_SEED_HOSTS",
             "default_value": "single-node",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Elasticsearch Version",
-            "description": "Go to https://www.elastic.co/downloads/elasticsearch and look at the version at the top.",
+            "name": "Elasticsearch 版本",
+            "description": "去 https:\/\/www.elastic.co\/downloads\/elasticsearch 看看顶部的版本。",
             "env_variable": "VERSION",
             "default_value": "8.13.0",
             "user_viewable": true,

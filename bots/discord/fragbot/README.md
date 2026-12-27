@@ -1,11 +1,11 @@
 # fragbot
 
-## Their [Github](https://github.com/fragforce/fragbot)
+## 他们的 [Github](https://github.com/fragforce/fragbot)
 
-The golang based discord bot for fragforce.
+基于golang的fragforce用Discord机器人。
 
-Runs the fragforce `@fragbot`
+运行 fragforce `@fragbot`
 
-## Server Ports
+## 服务器端口
 
-There are no ports required for fragbot
+fragbot 不需要端口

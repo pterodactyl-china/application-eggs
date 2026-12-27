@@ -1,15 +1,15 @@
-# Lavalink Server
+# Lavalink 服务器
 
-## From their [Github](https://github.com/lavalink-devs/Lavalink)
+## 来自他们的 [Github](https://github.com/lavalink-devs/Lavalink)
 
-Standalone audio sending node based on Lavaplayer and JDA-Audio. Allows for sending audio without it ever reaching any of your shards.
+基于 Lavaplayer 和 JDA-Audio 的独立音频发送节点。允许发送音频而不让它到达任何分片。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port     | default  |
+|端口 |默认 |
 |----------|----------|
-| Lavalink |  2333    |
+|Lavalink |2333 |
 
-### Mods/Plugins may require ports to be added to the server
+### Mod/Plugin可能需要在服务器上添加端口

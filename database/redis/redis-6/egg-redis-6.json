@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2025-10-03T14:09:26+02:00",
-    "name": "Redis-6",
+    "name": "Redis 6 数据库",
+    "name_en": "Redis-6",
     "author": "parker@parkervcp.com",
-    "description": "Redis is an open source (BSD licensed), in-memory data structure store, used as a database, cache and message broker. It supports data structures such as strings, hashes, lists, sets, sorted sets with range queries, bitmaps, hyperloglogs, geospatial indexes with radius queries and streams.",
+    "description": "Redis 是开源（BSD 许可）的内存数据结构存储，用作数据库、缓存与消息代理，支持字符串、哈希、列表、集合、有序集合、位图、HyperLogLog、地理空间索引与流等结构。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:redis_6": "ghcr.io\/pterodactyl\/yolks:redis_6"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:redis_6": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:redis_6"
     },
     "file_denylist": [],
     "startup": "\/usr\/local\/bin\/redis-server \/home\/container\/redis.conf --save 60 1 --dir \/home\/container\/ --bind 0.0.0.0 --port {{SERVER_PORT}} --requirepass {{SERVER_PASSWORD}} --maxmemory {{SERVER_MEMORY}}mb --daemonize yes && redis-cli -p {{SERVER_PORT}}; redis-cli -p {{SERVER_PORT}} -a {{SERVER_PASSWORD}} shutdown save",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "script": "#!\/bin\/ash\r\n# Redis Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n\r\napk add --no-cache curl\r\n\r\nif [ ! -d \/mnt\/server ]; then\r\n    mkdir \/mnt\/server\/\r\nfi\r\n\r\ncd \/mnt\/server\/\r\n\r\nif [ ! -d \/mnt\/server\/redis.conf ]; then\r\n    curl https:\/\/raw.githubusercontent.com\/Ptero-Eggs\/application-eggs\/main\/database\/redis\/redis-6\/redis.conf -o redis.conf\r\nfi\r\n\r\nsleep 5\r\necho -e \"Install complete. Made this to not have issues.\"",
-            "container": "ghcr.io\/pterodactyl\/installers:alpine",
+            "script": "#!\/bin\/ash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# Redis Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\n\r\napk add --no-cache curl\r\n\r\nif [ ! -d \/mnt\/server ]; then\r\n    mkdir \/mnt\/server\/\r\nfi\r\n\r\ncd \/mnt\/server\/\r\n\r\nif [ ! -d \/mnt\/server\/redis.conf ]; then\r\n    curl https:\/\/raw.githubusercontent.com\/Ptero-Eggs\/application-eggs\/main\/database\/redis\/redis-6\/redis.conf -o redis.conf\r\nfi\r\n\r\nsleep 5\r\necho -e \"Install complete. Made this to not have issues.\"",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:alpine",
             "entrypoint": "ash"
         }
     },
     "variables": [
         {
-            "name": "Redis Password",
-            "description": "The password redis should use to secure the server.",
+            "name": "Redis 密码",
+            "description": "Redis 应该用来保护服务器的安全密码。",
             "env_variable": "SERVER_PASSWORD",
             "default_value": "P@55w0rd",
             "user_viewable": true,

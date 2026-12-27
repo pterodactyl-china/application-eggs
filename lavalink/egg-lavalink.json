@@ -5,12 +5,13 @@
         "update_url": null
     },
     "exported_at": "2024-12-11T19:05:06+00:00",
-    "name": "Lavalink",
+    "name": "Lavalink 音乐服务",
+    "name_en": "Lavalink",
     "author": "damuffin36@gmail.com",
-    "description": "A standalone audio sending node based on Lavaplayer and Koe. Allows for sending audio without it ever reaching any of your shards.\r\nDescription taken from https:\/\/github.com\/lavalink-devs\/Lavalink",
+    "description": "基于 Lavaplayer 与 Koe 的独立音频发送节点，可在不经过 Discord 分片的情况下推送音频。说明摘自 https:\/\/github.com\/lavalink-devs\/Lavalink",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:java_21": "ghcr.io\/pterodactyl\/yolks:java_21"
+        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:java_21"
     },
     "file_denylist": [],
     "startup": "java -jar Lavalink.jar",
@@ -22,14 +23,14 @@
     },
     "scripts": {
         "installation": {
-            "script": "## this is a simple script to use the github API for release versions.\r\n## this requires the egg has a variable for GITHUB_PACKAGE, VERSION and MATCH (match is to match the filename in some way)\r\n## this supports using oauth\/personal access tokens via GITHUB_USER and GITHUB_OAUTH_TOKEN (both are required.)\r\n## if you are getting hit with GitHub API limit issues then you need to have the user and token set.\r\napt update\r\napt install -y curl jq git\r\n\r\ncd \/mnt\/server\r\n\r\nif [ -z \"${GITHUB_USER}\" ] && [ -z \"${GITHUB_OAUTH_TOKEN}\" ] ; then\r\n    echo -e \"using anon api call\"\r\nelse\r\n    echo -e \"user and oauth token set\"\r\n    alias curl='curl -u ${GITHUB_USER}:${GITHUB_OAUTH_TOKEN} '\r\nfi\r\n\r\n## get release info and download links\r\nLATEST_JSON=$(curl --silent \"https:\/\/api.github.com\/repos\/${GITHUB_PACKAGE}\/releases\/latest\")\r\nRELEASES=$(curl --silent \"https:\/\/api.github.com\/repos\/${GITHUB_PACKAGE}\/releases\")\r\n\r\nif [ -z \"${VERSION}\" ] || [ \"${VERSION}\" == \"latest\" ]; then\r\n    DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i ${MATCH})\r\nelse\r\n    VERSION_CHECK=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .tag_name')\r\n    if [ \"${VERSION}\" == \"${VERSION_CHECK}\" ]; then\r\n        DOWNLOAD_URL=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .assets[].browser_download_url' | grep -i ${MATCH})\r\n    else\r\n        echo -e \"defaulting to latest release\"\r\n        DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url)\r\n    fi\r\nfi\r\nif [ ! -z \"${DOWNLOAD_URL}\" ]; then \r\n    if curl --output \/dev\/null --silent --head --fail ${DOWNLOAD_URL}; then\r\n        echo -e \"link is valid. setting download link to ${DOWNLOAD_URL}\"\r\n        DOWNLOAD_LINK=${DOWNLOAD_URL}\r\n    else        \r\n        echo -e \"link is invalid closing out\"\r\n        exit 2\r\n    fi\r\nfi\r\n\r\ncurl -L -o Lavalink.jar ${DOWNLOAD_URL}\r\ncurl -L -o application.yml https:\/\/raw.githubusercontent.com\/freyacodes\/Lavalink\/master\/LavalinkServer\/application.yml.example\r\n\r\necho \"-------------------------------------------------------\"\r\necho \"Installation completed\"\r\necho \"-------------------------------------------------------\"",
+            "script": "# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n## this is a simple script to use the github API for release versions.\r\n## this requires the egg has a variable for GITHUB_PACKAGE, VERSION and MATCH (match is to match the filename in some way)\r\n## this supports using oauth\/personal access tokens via GITHUB_USER and GITHUB_OAUTH_TOKEN (both are required.)\r\n## if you are getting hit with GitHub API limit issues then you need to have the user and token set.\r\napt update\r\napt install -y curl jq git\r\n\r\ncd \/mnt\/server\r\n\r\nif [ -z \"${GITHUB_USER}\" ] && [ -z \"${GITHUB_OAUTH_TOKEN}\" ] ; then\r\n    echo -e \"using anon api call\"\r\nelse\r\n    echo -e \"user and oauth token set\"\r\n    alias curl='curl -u ${GITHUB_USER}:${GITHUB_OAUTH_TOKEN} '\r\nfi\r\n\r\n## get release info and download links\r\nLATEST_JSON=$(curl --silent \"https:\/\/api.github.com\/repos\/${GITHUB_PACKAGE}\/releases\/latest\")\r\nRELEASES=$(curl --silent \"https:\/\/api.github.com\/repos\/${GITHUB_PACKAGE}\/releases\")\r\n\r\nif [ -z \"${VERSION}\" ] || [ \"${VERSION}\" == \"latest\" ]; then\r\n    DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i ${MATCH})\r\nelse\r\n    VERSION_CHECK=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .tag_name')\r\n    if [ \"${VERSION}\" == \"${VERSION_CHECK}\" ]; then\r\n        DOWNLOAD_URL=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .assets[].browser_download_url' | grep -i ${MATCH})\r\n    else\r\n        echo -e \"defaulting to latest release\"\r\n        DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url)\r\n    fi\r\nfi\r\nif [ ! -z \"${DOWNLOAD_URL}\" ]; then \r\n    if curl --output \/dev\/null --silent --head --fail ${DOWNLOAD_URL}; then\r\n        echo -e \"link is valid. setting download link to ${DOWNLOAD_URL}\"\r\n        DOWNLOAD_LINK=${DOWNLOAD_URL}\r\n    else        \r\n        echo -e \"link is invalid closing out\"\r\n        exit 2\r\n    fi\r\nfi\r\n\r\ncurl -L -o Lavalink.jar ${DOWNLOAD_URL}\r\ncurl -L -o application.yml https:\/\/raw.githubusercontent.com\/freyacodes\/Lavalink\/master\/LavalinkServer\/application.yml.example\r\n\r\necho \"-------------------------------------------------------\"\r\necho \"Installation completed\"\r\necho \"-------------------------------------------------------\"",
             "container": "debian:bookworm-slim",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Version",
+            "name": "版本",
             "description": "",
             "env_variable": "VERSION",
             "default_value": "latest",
@@ -39,7 +40,7 @@
             "field_type": "text"
         },
         {
-            "name": "GITHUB_PACKAGE",
+            "name": "GitHub 包",
             "description": "",
             "env_variable": "GITHUB_PACKAGE",
             "default_value": "lavalink-devs\/Lavalink",
@@ -49,7 +50,7 @@
             "field_type": "text"
         },
         {
-            "name": "Match",
+            "name": "比赛",
             "description": "",
             "env_variable": "MATCH",
             "default_value": "Lavalink.jar",

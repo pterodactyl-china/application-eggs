@@ -1,18 +1,18 @@
 # Forgejo
 
-[Forgejo](https://forgejo.org/) is a community managed lightweight code hosting solution written in Go. It is published under the MIT license.
+[Forgejo](https://forgejo.org/) 是一个社区管理的轻量级代码托管解决方案，用 Go 编写。该书以MIT许可协议出版。
 
-## Supported Versions
-You can set the version in Version variable. You can use following values:
+## 支持版本
+您可以在 Version 变量中设置版本。您可以使用以下值：
 
-latest      - latest stable release
-version     - set the version according to this page: https://forgejo.org/releases/
+最新 - 最新稳定版本
+版本 - 根据此页面设置版本：https://forgejo.org/releases/
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port | default |
+|端口 |默认 |
 | ---- | ------- |
-| App  | 3000    |
-| SSH  | 2020    |
+|应用 |3000 |
+|SSH |2020 |

@@ -5,12 +5,13 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:44:07+00:00",
-    "name": "Sinusbot",
+    "name": "Sinusbot 音乐机器人",
+    "name_en": "Sinusbot",
     "author": "support@pterodactyl.io",
-    "description": "Musicbot for Discord and Teamspeak.",
+    "description": "适用于 Discord 与 TeamSpeak 的音乐机器人。",
     "features": null,
     "docker_images": {
-        "sinusbot": "ghcr.io/pterodactyl/yolks:bot_sinusbot"
+        "sinusbot": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:bot_sinusbot"
     },
     "file_denylist": [],
     "startup": "./sinusbot --override-password=\"${OVERRIDE_PASSWORD}\"",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "container": "ghcr.io/pterodactyl/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/installers:debian",
             "entrypoint": "bash",
-            "script": "#!/bin/bash\r\n# Sinusbot Installation Script\r\n#\r\n# Server Files: /mnt/server\r\napt -y update\r\napt -y --no-install-recommends install ca-certificates bzip2 wget tar curl jq\r\napt -q clean all\r\n\r\n#Create needed directories\r\nmkdir -p /mnt/server/TeamSpeak3-Client-linux_amd64/plugins\r\nmkdir /mnt/server/youtube-dlp\r\n\r\ncd /mnt/server\r\n\r\n#Download Sinusbot\r\nwget -qO - https://www.sinusbot.com/dl/sinusbot.current.tar.bz2 | tar xj\r\n\r\n\r\n#Download Latest TeamSpeak Client\r\n#TS_VERSION=$(curl https://teamspeak.com/versions/client.json | jq -r '.linux.x86_64.version')\r\n#TS_DL_LINK=$(curl https://teamspeak.com/versions/client.json | jq -r '.linux.x86_64.mirrors.\"teamspeak.com\"')\r\n\r\n# Sinusbot is not yet updated...\r\nTS_VERSION=3.5.6\r\nTS_DL_LINK=https://files.teamspeak-services.com/releases/client/3.5.6/TeamSpeak3-Client-linux_amd64-3.5.6.run\r\n\r\necho -e \"downloading teamspeak version ${TS_VERSION}\"\r\necho -e \"running 'wget ${TS_DL_LINK}'\"\r\n\r\nwget ${TS_DL_LINK}\r\n\r\n# Install TeamSpeak Client\r\nchmod 0755 TeamSpeak3-Client-linux_amd64*.run\r\n./TeamSpeak3-Client-linux_amd64*.run --tar xfv -C TeamSpeak3-Client-linux_amd64\r\n\r\n## Cleaning up \r\n\r\nrm TeamSpeak3-Client-linux_amd64*.run\r\n# Remove glx-integration lib\r\nrm TeamSpeak3-Client-linux_amd64/xcbglintegrations/libqxcb-glx-integration.so\r\n\r\n#Install Sinusbot\r\nchmod +x sinusbot\r\ncp config.ini.dist config.ini\r\nsed -i \"s|^TS3Path.*|TS3Path = \\\"/home/container/TeamSpeak3-Client-linux_amd64/ts3client_linux_amd64\\\"|g\" config.ini\r\necho 'YoutubeDLPath = \"/home/container/youtube-dlp/youtube-dlp\"' \u003e\u003e config.ini\r\n\r\n#Install Sinusbot plugin\r\ncp plugin/libsoundbot_plugin.so TeamSpeak3-Client-linux_amd64/plugins\r\n\r\n#Download youtube-dlp\r\ncd /mnt/server/youtube-dlp\r\nwget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O youtube-dlp\r\nchmod a+rx youtube-dlp\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
+            "script": "#!\/bin\/bash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# Sinusbot Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\napt -y update\r\napt -y --no-install-recommends install ca-certificates bzip2 wget tar curl jq\r\napt -q clean all\r\n\r\n#Create needed directories\r\nmkdir -p \/mnt\/server\/TeamSpeak3-Client-linux_amd64\/plugins\r\nmkdir \/mnt\/server\/youtube-dlp\r\n\r\ncd \/mnt\/server\r\n\r\n#Download Sinusbot\r\nwget -qO - https:\/\/www.sinusbot.com\/dl\/sinusbot.current.tar.bz2 | tar xj\r\n\r\n\r\n#Download Latest TeamSpeak Client\r\n#TS_VERSION=$(curl https:\/\/teamspeak.com\/versions\/client.json | jq -r '.linux.x86_64.version')\r\n#TS_DL_LINK=$(curl https:\/\/teamspeak.com\/versions\/client.json | jq -r '.linux.x86_64.mirrors.\"teamspeak.com\"')\r\n\r\n# Sinusbot is not yet updated...\r\nTS_VERSION=3.5.6\r\nTS_DL_LINK=https:\/\/files.teamspeak-services.com\/releases\/client\/3.5.6\/TeamSpeak3-Client-linux_amd64-3.5.6.run\r\n\r\necho -e \"downloading teamspeak version ${TS_VERSION}\"\r\necho -e \"running 'wget ${TS_DL_LINK}'\"\r\n\r\nwget ${TS_DL_LINK}\r\n\r\n# Install TeamSpeak Client\r\nchmod 0755 TeamSpeak3-Client-linux_amd64*.run\r\n.\/TeamSpeak3-Client-linux_amd64*.run --tar xfv -C TeamSpeak3-Client-linux_amd64\r\n\r\n## Cleaning up \r\n\r\nrm TeamSpeak3-Client-linux_amd64*.run\r\n# Remove glx-integration lib\r\nrm TeamSpeak3-Client-linux_amd64\/xcbglintegrations\/libqxcb-glx-integration.so\r\n\r\n#Install Sinusbot\r\nchmod +x sinusbot\r\ncp config.ini.dist config.ini\r\nsed -i \"s|^TS3Path.*|TS3Path = \\\"\/home\/container\/TeamSpeak3-Client-linux_amd64\/ts3client_linux_amd64\\\"|g\" config.ini\r\necho 'YoutubeDLPath = \"\/home\/container\/youtube-dlp\/youtube-dlp\"' >> config.ini\r\n\r\n#Install Sinusbot plugin\r\ncp plugin\/libsoundbot_plugin.so TeamSpeak3-Client-linux_amd64\/plugins\r\n\r\n#Download youtube-dlp\r\ncd \/mnt\/server\/youtube-dlp\r\nwget https:\/\/github.com\/yt-dlp\/yt-dlp\/releases\/latest\/download\/yt-dlp -O youtube-dlp\r\nchmod a+rx youtube-dlp\r\n\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
         }
     },
     "variables": [
         {
-            "name": "Password",
-            "description": "Password for admin account.",
+            "name": "密码",
+            "description": "管理员账户密码。",
             "env_variable": "OVERRIDE_PASSWORD",
             "default_value": "",
             "user_viewable": true,

@@ -5,12 +5,13 @@
         "update_url": "null"
     },
     "exported_at": "2025-07-05T13:49:22+02:00",
-    "name": "Teamspeak6 Server ARM64",
+    "name": "TeamSpeak 6 语音服务器（ARM64）",
+    "name_en": "Teamspeak6 Server ARM64",
     "author": "ptero@redbananaofficial.com",
-    "description": "TeamSpeak offers the ideal voice communication for gaming, education and training, internal business communication, and staying in touch with friends and family.",
+    "description": "TeamSpeak 为游戏、教育培训、企业内部沟通及亲友联络提供高质量语音通信。",
     "features": null,
     "docker_images": {
-        "ghcr.io\/pterodactyl\/yolks:box64": "ghcr.io\/pterodactyl\/yolks:box64"
+        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:box64": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:box64"
     },
     "file_denylist": [],
     "startup": "box64 .\/tsserver --default-voice-port={{SERVER_PORT}}",
@@ -23,14 +24,14 @@
     "scripts": {
         "installation": {
             "script": "cd \/mnt\/server\r\n\r\napt-get update\r\napt-get install -y jq bzip2\r\n\r\nver=\"$TS_VERSION\"\r\nif [ -z \"$ver\" ] || [ \"$ver\" = \"latest\" ]; then\r\n    json=$(curl -sSL https:\/\/api.github.com\/repos\/teamspeak\/teamspeak6-server\/releases\/latest)\r\nelse\r\n    json=$(curl -sSL https:\/\/api.github.com\/repos\/teamspeak\/teamspeak6-server\/releases\/tags\/$ver 2>\/dev\/null)\r\n    if echo \"$json\" | grep -q \"Not Found\"; then\r\n        altver=$(echo \"$ver\" | sed 's\/-\/\\\/\/')\r\n        json=$(curl -sSL https:\/\/api.github.com\/repos\/teamspeak\/teamspeak6-server\/releases\/tags\/$altver 2>\/dev\/null)\r\n    fi\r\nfi\r\n\r\nif echo \"$json\" | grep -q \"Not Found\"; then\r\n    echo \"Not found: $ver\"\r\n    exit 1\r\nfi\r\n\r\nurl=$(echo \"$json\" | jq -r '.assets | map(select((.name | contains(\"linux_amd64\")) and (.name | endswith(\".tar.bz2\"))))[0].browser_download_url')\r\n\r\nif [ -z \"$url\" ] || [ \"$url\" = \"null\" ]; then\r\n    echo \"Not found: $ver\"\r\n    exit 1\r\nfi\r\n\r\ncurl -sSL \"$url\" | tar xj --strip-components=1\r\necho \"Installed\"",
-            "container": "ghcr.io\/pterodactyl\/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/installers:debian",
             "entrypoint": "bash"
         }
     },
     "variables": [
         {
-            "name": "Server Query Admin Password",
-            "description": "The password for the server query admin user.",
+            "name": "服务器查询管理员密码",
+            "description": "服务器查询管理员用户的密码。",
             "env_variable": "TSSERVER_QUERY_ADMIN_PASSWORD",
             "default_value": "ChangeMe",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Server Version",
-            "description": "The version of Teamspeak 3 to use when running the server.",
+            "name": "服务器版本",
+            "description": "运行服务器时使用的 Teamspeak 3 版本。",
             "env_variable": "TS_VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Accept TServer License (required)",
-            "description": "This is for accepting the license",
+            "name": "接受 TServer 许可证（必备）",
+            "description": "这是接受许可证的用",
             "env_variable": "TSSERVER_LICENSE_ACCEPTED",
             "default_value": "accept",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "File Transfer Port",
-            "description": "The Teamspeak file transfer port (can be changed).",
+            "name": "文件传输端口",
+            "description": "Teamspeak 文件传输端口（可更改）。",
             "env_variable": "TSSERVER_FILE_TRANSFER_PORT",
             "default_value": "30033",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Enable SSH Query",
-            "description": "Enable the SSH query interface (set to 1 to enable).",
+            "name": "启用 SSH 查询",
+            "description": "启用 SSH 查询接口（设置为 1 以启用）。",
             "env_variable": "TSSERVER_QUERY_SSH_ENABLED",
             "default_value": "0",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "SSH Query Port",
-            "description": "The port for the SSH query interface (can be changed).",
+            "name": "SSH 查询端口",
+            "description": "SSH 查询接口的端口（可更改）。",
             "env_variable": "TSSERVER_QUERY_SSH_PORT",
             "default_value": "10022",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "Enable HTTP Query",
-            "description": "Enable the HTTP query interface (set to 1 to enable).",
+            "name": "启用 HTTP 查询",
+            "description": "启用 HTTP 查询接口（设置为 1 以启用）。",
             "env_variable": "TSSERVER_QUERY_HTTP_ENABLED",
             "default_value": "0",
             "user_viewable": true,
@@ -99,8 +100,8 @@
             "field_type": "text"
         },
         {
-            "name": "HTTP Query Port",
-            "description": "The port for the HTTP query interface (can be changed).",
+            "name": "HTTP 查询端口",
+            "description": "HTTP 查询接口的端口（可更改）。",
             "env_variable": "TSSERVER_QUERY_HTTP_PORT",
             "default_value": "10080",
             "user_viewable": true,
@@ -109,8 +110,8 @@
             "field_type": "text"
         },
         {
-            "name": "Enable HTTPS Query",
-            "description": "Enable the HTTPS query interface (set to 1 to enable).",
+            "name": "启用 HTTPS 查询",
+            "description": "启用 HTTPS 查询接口（设置为 1 以启用）。",
             "env_variable": "TSSERVER_QUERY_HTTPS_ENABLED",
             "default_value": "0",
             "user_viewable": true,
@@ -119,8 +120,8 @@
             "field_type": "text"
         },
         {
-            "name": "HTTPS Query Port",
-            "description": "The port for the HTTPS query interface (can be changed).",
+            "name": "HTTPS 查询端口",
+            "description": "HTTPS 查询接口的端口（可更改）。",
             "env_variable": "TSSERVER_QUERY_HTTPS_PORT",
             "default_value": "10443",
             "user_viewable": true,
@@ -129,8 +130,8 @@
             "field_type": "text"
         },
         {
-            "name": "Enable S3 File Transfer",
-            "description": "Enable S3 file transfer (set to 1 to enable).",
+            "name": "启用 S3 文件传输",
+            "description": "启用 S3 文件传输（设置为 1 以启用）。",
             "env_variable": "TSSERVER_S3FT_ENABLED",
             "default_value": "0",
             "user_viewable": true,
@@ -139,8 +140,8 @@
             "field_type": "text"
         },
         {
-            "name": "S3 Access Key",
-            "description": "S3 Access Key for file transfers.",
+            "name": "S3 访问密钥",
+            "description": "用于文件传输的 S3 访问密钥。",
             "env_variable": "TSSERVER_S3FT_ACCESS_KEY",
             "default_value": "",
             "user_viewable": true,
@@ -149,8 +150,8 @@
             "field_type": "text"
         },
         {
-            "name": "S3 Secret Key",
-            "description": "S3 Secret Key for file transfers.",
+            "name": "S3 密钥",
+            "description": "S3 密钥用于文件传输。",
             "env_variable": "TSSERVER_S3FT_SECRET_KEY",
             "default_value": "",
             "user_viewable": true,
@@ -159,8 +160,8 @@
             "field_type": "text"
         },
         {
-            "name": "S3 Bucket",
-            "description": "S3 Bucket name for file transfers.",
+            "name": "S3 斗",
+            "description": "用于文件传输的 S3 桶名称。",
             "env_variable": "TSSERVER_S3FT_BUCKET",
             "default_value": "",
             "user_viewable": true,
@@ -169,8 +170,8 @@
             "field_type": "text"
         },
         {
-            "name": "S3 Domain",
-            "description": "S3 Domain\/endpoint for file transfers.",
+            "name": "S3 域",
+            "description": "用于文件传输的 S3 域\/端点。",
             "env_variable": "TSSERVER_S3FT_DOMAIN",
             "default_value": "",
             "user_viewable": true,
@@ -179,8 +180,8 @@
             "field_type": "text"
         },
         {
-            "name": "S3 Region",
-            "description": "S3 region for file transfers.",
+            "name": "S3 区域",
+            "description": "S3 区域用于文件传输。",
             "env_variable": "TSSERVER_S3FT_REGION",
             "default_value": "",
             "user_viewable": true,
@@ -189,8 +190,8 @@
             "field_type": "text"
         },
         {
-            "name": "HTTPS Certificate Filename",
-            "description": "Place the certificate file in \/home\/container and enter the filename here, e.g; ts6_https_cert.pem",
+            "name": "HTTPS证书文件名",
+            "description": "将证书文件放入 \/home\/container 中，并在此输入文件名，例如：ts6_https_cert.pem",
             "env_variable": "TSSERVER_QUERY_HTTPS_CERT",
             "default_value": "",
             "user_viewable": true,
@@ -199,8 +200,8 @@
             "field_type": "text"
         },
         {
-            "name": "HTTPS Private Key Filename",
-            "description": "Place the private key file in \/home\/container and enter the filename here, e.g: ts6_https_key.pem",
+            "name": "HTTPS 私钥文件名",
+            "description": "将私钥文件放入 \/home\/container 中，并在此输入文件名，例如：ts6_https_key.pem",
             "env_variable": "TSSERVER_QUERY_HTTPS_PRIVATE_KEY",
             "default_value": "",
             "user_viewable": true,

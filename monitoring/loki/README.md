@@ -1,25 +1,25 @@
-# Loki
+# 洛基
 
-## From the [Loki](https://github.com/grafana/loki) GitHub repository
+## 来自 [Loki](https://github.com/grafana/loki) GitHub 存储库
 
-Loki is a horizontally-scalable, highly-available, multi-tenant log aggregation system inspired by Prometheus. It is designed to be very cost effective and easy to operate.
+Loki 是一个水平扩展、高度可用、多租户日志聚合系统，灵感来自普罗米修斯。它被设计成非常经济且操作简便。
 
-## Working with Loki
+## 与洛基合作
 
-To get logs "into" Loki you need a scrape agent, such as official [Promtail](https://grafana.com/docs/loki/latest/clients/promtail/installation/) or a library for your app that can push logs through HTTP endpoint (gRPC endpoint is disabled in Docker enviroment by default)
+要把日志“导入”Loki，你需要一个抓取代理，比如官方的[Promtail](https://grafana.com/docs/loki/latest/clients/promtail/installation/)，或者你应用里能通过HTTP端点推送日志的库（默认在Docker环境里gRPC端点是禁用的）。
 
-## Resource consumption
+## 资源消耗
 
-As this egg sets up Loki in single node mode, it can consume a lot of disk space really fast. It is possible to setup different kind of storages for different parts of Loki files. For further information refer to official [Loki documentation](https://grafana.com/docs/loki/latest/operations/storage/).
+由于这个预设将 Loki 设置为单节点模式，它会非常快速地占用大量磁盘空间。可以为 Loki 文件的不同部分设置不同类型的存储。更多信息请参见官方 [Loki documentation](https://grafana.com/docs/loki/latest/operations/storage/)。
 
-To get started, you can go with a minimum of 3GB RAM and >=2.5GB disk space.
+开始时，你可以至少配备3GB内存和>=2.5GB磁盘空间。
 
-Keep in mind that those numbers can grow pretty quick!
+记住，这些数字增长得非常快！
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port        | default |
+|端口 |默认 |
 |-------------|---------|
-| Loki server | 3100    |
+|Loki 服务器 |3100 |

@@ -2,7 +2,7 @@
 
 ___
 
-## Authors / Contributors
+## 作者 / 贡献者
 
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -38,36 +38,36 @@ ___
 
 ___
 
-## Bot Description & Features
+## 机器人描述与功能
 
-From the developer's [Github](https://github.com/Ree6-Applications/Ree6):
-> Ree6 is an all-in-one Discord Bot maintained by Presti, which started as an alternative of Mee6 to provide a lot of features that are hidden behind a paywall or subscription.
+摘自开发者的 [Github](https://github.com/Ree6-Applications/Ree6)：
+> Ree6 是一个由 Presti 维护的一体化 Discord 机器人，最初是作为 Mee6 的替代方案，提供许多隐藏在付费墙或订阅后面的功能。
 
-- Contains almost every feature Mee6 has.
-- Has a open Source Webinterface.
-- Provides advanced Audit-Logging.
-- Has built in post notifications (Twitter, Instagram, YouTube, Reddit and Twitch).
-- Built-in simple Ticket System.
-- And more!
+- 几乎包含了 Mee6 的所有功能。
+- 拥有开源的网页界面。
+- 提供高级审计日志记录。
+- 内置帖子通知（Twitter、Instagram、YouTube、Reddit 和 Twitch）。
+- 内置简单工单系统。
+- 还有更多！
 ___
 
-## Configuration
+## 配置
 
-- You will need to modify the config.yml to even start the bot.
+- 你需要修改config.yml才能启动机器人。
 
 ___
 
-## Server Ports
+## 服务器端口
 
-There are no ports required for Ree6.
+Ree6 不需要端口。
 ___
 
-## Updating
+## 更新
 
-Re-Installing the server via the panel will do the following:
+通过面板重新安装服务器将执行以下操作：
 
-1. Update the bot to the latest version.
+1. 将机器人更新到最新版本。
 
 
-## API keys
-This bot uses a lot of api keys. It will print some errors to the console if you don't have some filled in but the bot should still function as normal with the api keys you entered.
+## API 钥匙
+这个机器人用了很多 api 密钥。如果你没有填好错误，它会向控制台打印一些错误，但用你输入的 api 密钥，机器人应该还是能正常工作。

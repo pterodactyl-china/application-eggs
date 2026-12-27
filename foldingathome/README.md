@@ -1,35 +1,35 @@
 # Folding@Home
 
-[Folding@Home](https://foldingathome.org/) is a distributed computing project aimed at simulating protein folding and other molecular dynamics.
+[Folding@Home](https://foldingathome.org/)是一个分布式计算项目，旨在模拟蛋白质折叠和其他分子动态。
 
-## User Account
+## 用户账户
 
-You can setup an User Account to track your PPD (Points per Day) and done WUs (Work Units). To get a Passkey visit the [Folding@home Passkey Site](https://apps.foldingathome.org/getpasskey)
+你可以设置一个用户账户来跟踪你的PPD（每日积分）和已完成的工作单位（WU）。要获取通行密钥，请访问 [Folding@home Passkey Site](https://apps.foldingathome.org/getpasskey)
 
-## Teams
+## 球队
 
-You can add your earned Points to a Team that you support. This is not nessesary as the points are just to track how much work was done (with some exeptions). Here is the [full List of the Teams](https://stats.foldingathome.org/team)
+你可以将获得的积分添加到你支持的球队中。这并非必要，因为积分只是用来追踪完成了多少工作（有些例外）。这是 [full List of the Teams](https://stats.foldingathome.org/team)
 
-## Remote Control
+## 遥控
 
-You can connect via FAHControl to your instance. WebUI is not supported because it wouldn't be password protected.
+你可以通过FAHControl连接到你的实例。WebUI 不被支持，因为它没有密码保护。
 
-## CPU Usage Control
+## CPU 使用率控制
 
-There are three power modes:
-- light
-- medium
-- full
+有三种动力模式：
+- 光
+- 媒介
+- 满载
 
-Only light and medium are useful because full enables gpu which is not supported in this egg.
-Light uses half of the available **cpu cores of your system**. Full uses **all of your cpu cores.** You can still limit the cpu usage via the panel.
+只有轻型和中型有用，因为全能支持显卡，而这在这款预设中不支持。
+Light 会占用你系统中一半可用 **CPU 核心**。完全占用**你所有的CPU核心**。你仍然可以通过面板限制CPU使用。
 
-## Supported Versions
+## 支持版本
 
-Versions < v8 are supported. v8 is still beta and wont work with this egg. Get the latest v7 version number here: [Folding@Home Downloadserver](https://download.foldingathome.org/releases/public/release/fahclient/debian-stable-64bit/)
+支持<v8版本。V8 还处于测试阶段，无法与这款预设兼容。点击这里获取最新的 v7 版本号：[Folding@Home Downloadserver](https://download.foldingathome.org/releases/public/release/fahclient/debian-stable-64bit/)
 
-## Server Ports
+## 服务器端口
 
-| Port | default |
+|端口 |默认 |
 | ---- | ------- |
-| FAHControl  | 36330    |
+|FAHControl |36330 |

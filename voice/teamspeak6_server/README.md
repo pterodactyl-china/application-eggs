@@ -1,35 +1,35 @@
-# TeamSpeak 6 Server
+# TeamSpeak 6 服务器
 
-> [!CAUTION]
-> TeamSpeak 6 Server is currently in beta. Expect frequent updates and potential instability
+> [!注意]
+> TeamSpeak 6 服务器目前处于测试阶段。预计会有频繁更新和潜在的不稳定
 
 ## [Official Website](https://teamspeak.com)
 
-TeamSpeak 6 is the next-generation voice communication platform for gaming and communities.
+TeamSpeak 6 是面向游戏和社区的下一代语音通信平台。
 
-### Notice
-TeamSpeak 6 Server is currently in **beta**. Expect frequent updates and potential instability
+### 通知
+TeamSpeak 6 服务器目前处于**测试**阶段。预计会有频繁更新和潜在的不稳定
 
-## Server Ports
+## 服务器端口
 
-You can use any available ports. The most important defaults are shown below:
+你可以使用任何可用的端口。最重要的默认情况如下所示：
 
-| Port                   | Default | Description                            |
+|端口 |默认 |描述 |
 |------------------------|---------|------------------------                |
-| Voice Port             | 9987    | Main voice server port                 |
-| File Transfer Port     | 30033   | File transfers (Optional/admin)                       |
-| Query SSH   | 10022    | Server Query SSH interface (Optional/admin)      |
-| Query HTTP  | 10080    | Server Query HTTP interface (Optional/admin)     |
-| Query HTTPS | 10443    | Server Query HTTPS interface (Optional/admin)    |
+|语音端口 |9987 |主语音服务器端口 |
+|文件传输端口 |30033 |文件传输（可选/管理员）|
+|查询 SSH |10022 |服务器查询 SSH 接口（可选/管理员）|
+|查询 HTTP |10080 |服务器查询 HTTP 接口（可选/管理员）|
+|查询 HTTPS |10443 |服务器查询 HTTPS 接口（可选/管理员）|
 
-## Notes
+## 注释
 
-- **Admin Rights**: On first launch, copy the generated key (token) from the console to claim server admin in your TeamSpeak 6 client.
-- **Beta Limits**: TeamSpeak 6 server beta is limited to 5 users.
-- **Query Interfaces**: Enable/disable additional query interfaces (SSH/HTTP/HTTPS) in the server variables.
-- **S3 File Transfer**: Leave S3 variables blank unless you wish use S3-compatible storage.
-- **Certificates**: For HTTPS query, upload your cert/key to `/home/container` and enter the filenames in their variables.
-- **More Info**: [TeamSpeak 6 Beta Announcements](https://community.teamspeak.com/c/teamspeak-6-server)
+- **管理员权限**：首次启动时，从控制台复制生成的密钥（令牌），以便在 TeamSpeak 6 客户端中声明服务器管理员权限。
+- **测试版限制**：TeamSpeak 6服务器测试版限5用户。
+- **查询接口**：启用/禁用服务器变量中的额外查询接口（SSH/HTTP/HTTPS）。
+- **S3 文件传输**：除非您希望使用 S3 兼容存储，否则请将 S3 变量留空。
+- **证书**：对于 HTTPS 查询，请将您的证书/密钥上传到 `/home/container`，并在变量中输入文件名。
+- **更多信息**：[TeamSpeak 6 Beta Announcements](https://community.teamspeak.com/c/teamspeak-6-server)
 
 ### ARM64
-* The ARM64 egg may not perform as expected due to the AMD64 to ARM64 emulaton.
+* 由于 AMD 64 转 ARM64 的模拟器，ARM64 预设可能无法达到预期的性能。

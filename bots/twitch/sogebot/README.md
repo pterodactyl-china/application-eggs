@@ -2,16 +2,16 @@
 
 [Website](https://sogebot.xyz)
 [GitHub](https://github.com/sogebot/sogeBot)
-Free Twitch Bot built on Node.js
+基于 Node.js 构建的免费 Twitch 机器人
 
-## Server Ports
+## 服务器端口
 
-1 port is required to run sogeBot.
+运行 sogeBot 需要 1 个端口。
 
-| Port                | default |
+|端口 |默认 |
 |---------------------|---------|
-| Game (HTTP Server)  | 20000   |
+|游戏（HTTP 服务器）|20000 |
 
-## NOTES
+## 注释
 
-The installation take a long time, because a lot of things must be compiled. It can take 5 or more minutes !!!
+安装过程很长，因为很多东西都需要编译。可能需要5分钟甚至更久!!

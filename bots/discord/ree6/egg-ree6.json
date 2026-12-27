@@ -5,12 +5,13 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:44:06+00:00",
-    "name": "Ree6",
+    "name": "Ree6 Discord 机器人",
+    "name_en": "Ree6",
     "author": "presti@presti.me",
-    "description": "All-in-one, open source and 100% free Discord Bot!",
+    "description": "一体化、开源且完全免费的 Discord 机器人！",
     "features": null,
     "docker_images": {
-        "Java_17": "ghcr.io/pterodactyl/yolks:java_17"
+        "Java_17": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_17"
     },
     "file_denylist": [],
     "startup": "java -Dnogui=true -jar Ree6.jar",
@@ -22,15 +23,15 @@
     },
     "scripts": {
         "installation": {
-            "container": "ghcr.io/pterodactyl/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/installers:debian",
             "entrypoint": "bash",
-            "script": "#!/bin/bash\r\n## this is a simple script to use the github API for release versions.\r\n## this requires the egg has a variable for GITHUB_PACKAGE and VERSION\r\n## this supports using oauth/personal access tokens via GITHUB_USER and GITHUB_OAUTH_TOKEN (both are required.)\r\n## if you are getting hit with GitHub API limit issues then you need to have the user and token set.\r\napt update\r\napt install -y jq curl\r\n\r\n\r\nCONFIG_LINK=\"https://raw.githubusercontent.com/ptero-eggs/application-eggs/main/bots/discord/ree6/config.yml\"\r\nLATEST_JSON=$(curl --silent \"https://api.github.com/repos/Ree6-Applications/Ree6/releases/latest\")\r\nRELEASES=$(curl --silent \"https://api.github.com/repos/Ree6-Applications/Ree6/releases\")\r\nMATCH=jar-with-dependencies.jar\r\n\r\n\r\nif [ -z \"${VERSION}\" ] || [ \"${VERSION}\" == \"latest\" ]; then\r\n    DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i \"${MATCH}\" | head -1 )\r\nelse\r\n    VERSION_CHECK=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .tag_name')\r\n    if [ \"${VERSION}\" == \"${VERSION_CHECK}\" ]; then\r\n        DOWNLOAD_URL=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .assets[].browser_download_url' | grep -i \"${MATCH}\" | head -1)\r\n    else\r\n        echo -e \"defaulting to latest release\"\r\n        DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i *.jar)\r\n    fi\r\nfi\r\n\r\n## Ree6 Setup\r\n[ ! -d /mnt/server ] \u0026\u0026 mkdir -p /mnt/server\r\n\r\nif [ ! -z \"${DOWNLOAD_URL}\" ]; then \r\n    if curl --output /dev/null --silent --head --fail ${DOWNLOAD_URL}; then\r\n        echo -e \"link is valid. setting download link to ${DOWNLOAD_URL}\"\r\n        DOWNLOAD_LINK=${DOWNLOAD_URL}\r\n    else        \r\n        echo -e \"link is invalid closing out\"\r\n        exit 2\r\n    fi\r\nfi\r\n\r\ncd /mnt/server\r\necho -e \"\\nInstalling/Updating Ree6...\\n\"\r\n\r\nif [ -f Ree6.jar ]; then\r\n    echo -e \"Updating Ree6.jar to latest version...\"\r\n    echo -e '\\t(Old version can be found at \"Ree6.jar-old\")'\r\n    mv -f Ree6.jar Ree6.jar-old\r\nfi\r\n\r\necho -e \"Running: curl -sSL -o Ree6.jar ${DOWNLOAD_LINK}\\n\"\r\ncurl -sSL -o  Ree6.jar ${DOWNLOAD_LINK}\r\n\r\nif [ -f config.yml ]; then\r\n    echo -e \"Updating config.yml to latest version...\"\r\n    echo -e '\\t(Old version can be found at \"config.yml-old\")'\r\n    mv -f config.yml config.yml-old\r\nfi\r\n\r\necho -e \"Running: curl -sSL -o config.yml ${CONFIG_LINK}\\n\"\r\ncurl -sSL -o config.yml ${CONFIG_LINK}\r\n    \r\n\r\necho -e \"\\nRee6 Successfully Installed!\""
+            "script": "#!\/bin\/bash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n## this is a simple script to use the github API for release versions.\r\n## this requires the egg has a variable for GITHUB_PACKAGE and VERSION\r\n## this supports using oauth\/personal access tokens via GITHUB_USER and GITHUB_OAUTH_TOKEN (both are required.)\r\n## if you are getting hit with GitHub API limit issues then you need to have the user and token set.\r\napt update\r\napt install -y jq curl\r\n\r\n\r\nCONFIG_LINK=\"https:\/\/raw.githubusercontent.com\/ptero-eggs\/application-eggs\/main\/bots\/discord\/ree6\/config.yml\"\r\nLATEST_JSON=$(curl --silent \"https:\/\/api.github.com\/repos\/Ree6-Applications\/Ree6\/releases\/latest\")\r\nRELEASES=$(curl --silent \"https:\/\/api.github.com\/repos\/Ree6-Applications\/Ree6\/releases\")\r\nMATCH=jar-with-dependencies.jar\r\n\r\n\r\nif [ -z \"${VERSION}\" ] || [ \"${VERSION}\" == \"latest\" ]; then\r\n    DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i \"${MATCH}\" | head -1 )\r\nelse\r\n    VERSION_CHECK=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .tag_name')\r\n    if [ \"${VERSION}\" == \"${VERSION_CHECK}\" ]; then\r\n        DOWNLOAD_URL=$(echo ${RELEASES} | jq -r --arg VERSION \"${VERSION}\" '.[] | select(.tag_name==$VERSION) | .assets[].browser_download_url' | grep -i \"${MATCH}\" | head -1)\r\n    else\r\n        echo -e \"defaulting to latest release\"\r\n        DOWNLOAD_URL=$(echo ${LATEST_JSON} | jq .assets | jq -r .[].browser_download_url | grep -i *.jar)\r\n    fi\r\nfi\r\n\r\n## Ree6 Setup\r\n[ ! -d \/mnt\/server ] && mkdir -p \/mnt\/server\r\n\r\nif [ ! -z \"${DOWNLOAD_URL}\" ]; then \r\n    if curl --output \/dev\/null --silent --head --fail ${DOWNLOAD_URL}; then\r\n        echo -e \"link is valid. setting download link to ${DOWNLOAD_URL}\"\r\n        DOWNLOAD_LINK=${DOWNLOAD_URL}\r\n    else        \r\n        echo -e \"link is invalid closing out\"\r\n        exit 2\r\n    fi\r\nfi\r\n\r\ncd \/mnt\/server\r\necho -e \"\\nInstalling\/Updating Ree6...\\n\"\r\n\r\nif [ -f Ree6.jar ]; then\r\n    echo -e \"Updating Ree6.jar to latest version...\"\r\n    echo -e '\\t(Old version can be found at \"Ree6.jar-old\")'\r\n    mv -f Ree6.jar Ree6.jar-old\r\nfi\r\n\r\necho -e \"Running: curl -sSL -o Ree6.jar ${DOWNLOAD_LINK}\\n\"\r\ncurl -sSL -o  Ree6.jar ${DOWNLOAD_LINK}\r\n\r\nif [ -f config.yml ]; then\r\n    echo -e \"Updating config.yml to latest version...\"\r\n    echo -e '\\t(Old version can be found at \"config.yml-old\")'\r\n    mv -f config.yml config.yml-old\r\nfi\r\n\r\necho -e \"Running: curl -sSL -o config.yml ${CONFIG_LINK}\\n\"\r\ncurl -sSL -o config.yml ${CONFIG_LINK}\r\n    \r\n\r\necho -e \"\\nRee6 Successfully Installed!\""
         }
     },
     "variables": [
         {
-            "name": "[REQUIRED] Discord Bot Token",
-            "description": "The token for your Discord bot. Learn how to obtain a token and configure your bot application properly here: https://jmusicbot.com/getting-a-bot-token/",
+            "name": "[必填]Discord 机器人令牌",
+            "description": "你的 Discord 机器人的令牌。在此了解如何获取令牌并正确配置您的机器人应用程序：https:\/\/jmusicbot.com\/getting-a-bot-token\/",
             "env_variable": "BOT_TOKEN",
             "default_value": "",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Dagpi token",
-            "description": "Your Dagpi.xyz API-Token, for tweet image generation!",
+            "name": "达格皮令牌",
+            "description": "您的 Dagpi.xyz API-Token，用于推文图片生成！",
             "env_variable": "DAGPI_TOKEN",
             "default_value": "",
             "user_viewable": true,
@@ -50,7 +51,7 @@
         },
         {
             "name": "Sentry DSN",
-            "description": "Your Sentry DSN, for error reporting!",
+            "description": "你的 Sentry DSN，用于错误报告！",
             "env_variable": "SENTRY_DSN",
             "default_value": "",
             "user_viewable": true,
@@ -59,8 +60,8 @@
             "field_type": "text"
         },
         {
-            "name": "Spotify Client Id",
-            "description": "Spotify Application Configuration, used to parse Spotify Tracks/Playlists to YouTube search queries.",
+            "name": "Spotify 客户端 ID",
+            "description": "Spotify 应用配置，用于解析 Spotify 曲目\/播放列表与 YouTube 搜索查询。",
             "env_variable": "SPOTIFY_CLIENT_ID",
             "default_value": "",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Spotify Client Secret",
-            "description": "Spotify Application Configuration, used to parse Spotify Tracks/Playlists to YouTube search queries.",
+            "name": "Spotify 客户端秘诀",
+            "description": "Spotify 应用配置，用于解析 Spotify 曲目\/播放列表与 YouTube 搜索查询。",
             "env_variable": "SPOTIFY_CLIENT_SECRET",
             "default_value": "",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "Heartbeat Url",
-            "description": "The URL to the Heartbeat-Server",
+            "name": "Heartbeat 网址",
+            "description": "Heartbeat 服务器的 URL",
             "env_variable": "HEARTBEAT_URL",
             "default_value": "none",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "Heartbeat Interval",
-            "description": "The interval between the heartbeats.",
+            "name": "心跳间隔",
+            "description": "心跳之间的间隔。",
             "env_variable": "HEARTBEAT_INTERVAL",
             "default_value": "60",
             "user_viewable": true,
@@ -99,8 +100,8 @@
             "field_type": "text"
         },
         {
-            "name": "Amari Token",
-            "description": "Your Amari API-Token, for Amari Level imports!",
+            "name": "阿玛丽代币",
+            "description": "您的 Amari API 代币，用于 Amari 关卡导入！",
             "env_variable": "AMARI_TOKEN",
             "default_value": "",
             "user_viewable": true,
@@ -109,8 +110,8 @@
             "field_type": "text"
         },
         {
-            "name": "Twitch Client Id",
-            "description": "Twitch Application Configuration, used for the StreamTools and Twitch Notifications.",
+            "name": "Twitch客户端ID",
+            "description": "用于 StreamTools 和 Twitch 通知的 Twitch 应用配置。",
             "env_variable": "TWITCH_CLIENT_ID",
             "default_value": "",
             "user_viewable": true,
@@ -119,8 +120,8 @@
             "field_type": "text"
         },
         {
-            "name": "Twitch Client Secret",
-            "description": "Twitch Application Configuration, used for the StreamTools and Twitch Notifications.",
+            "name": "Twitch客户端秘诀",
+            "description": "用于 StreamTools 和 Twitch 通知的 Twitch 应用配置。",
             "env_variable": "TWITCH_CLIENT_SECRET",
             "default_value": "",
             "user_viewable": true,
@@ -129,8 +130,8 @@
             "field_type": "text"
         },
         {
-            "name": "Twitter Bearer Key",
-            "description": "Twitter Application Configuration, used for the Twitter Notifications.",
+            "name": "Twitter 承载密钥",
+            "description": "Twitter 应用配置，用于 Twitter 通知。",
             "env_variable": "TWITTER_BEARER",
             "default_value": "",
             "user_viewable": true,
@@ -139,8 +140,8 @@
             "field_type": "text"
         },
         {
-            "name": "Reddit Client Id",
-            "description": "Reddit Application Configuration, used for the Reddit Notification.",
+            "name": "Reddit 客户端 ID",
+            "description": "用于 Reddit 通知的 Reddit 应用配置。",
             "env_variable": "REDDIT_CLIENT_ID",
             "default_value": "",
             "user_viewable": true,
@@ -149,8 +150,8 @@
             "field_type": "text"
         },
         {
-            "name": "Reddit Client Secret",
-            "description": "Reddit Application Configuration, used for the Reddit Notification.",
+            "name": "Reddit 客户端秘密",
+            "description": "用于 Reddit 通知的 Reddit 应用配置。",
             "env_variable": "REDDIT_CLIENT_SECRET",
             "default_value": "",
             "user_viewable": true,
@@ -159,8 +160,8 @@
             "field_type": "text"
         },
         {
-            "name": "Instagram Username",
-            "description": "Instagram Application Configuration, used for the Instagram Notification.",
+            "name": "Instagram 用户名",
+            "description": "用于 Instagram 通知的 Instagram 应用配置。",
             "env_variable": "INSTAGRAM_USERNAME",
             "default_value": "",
             "user_viewable": true,
@@ -169,8 +170,8 @@
             "field_type": "text"
         },
         {
-            "name": "Instagram Password",
-            "description": "Instagram Application Configuration, used for the Instagram Notification.",
+            "name": "Instagram 密码",
+            "description": "用于 Instagram 通知的 Instagram 应用配置。",
             "env_variable": "INSTAGRAM_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -179,8 +180,8 @@
             "field_type": "text"
         },
         {
-            "name": "SQL Username",
-            "description": "Username for the SQL connection.",
+            "name": "SQL 用户名",
+            "description": "SQL 连接的用户名。",
             "env_variable": "DATABASE_USER",
             "default_value": "root",
             "user_viewable": true,
@@ -189,8 +190,8 @@
             "field_type": "text"
         },
         {
-            "name": "SQL Database",
-            "description": "Database for the SQL Connection",
+            "name": "SQL 数据库",
+            "description": "用于 SQL 连接的数据库",
             "env_variable": "DATABASE_DB",
             "default_value": "root",
             "user_viewable": true,
@@ -199,8 +200,8 @@
             "field_type": "text"
         },
         {
-            "name": "SQL Password",
-            "description": "Password for the SQL connection.",
+            "name": "SQL 密码",
+            "description": "SQL 连接的密码。",
             "env_variable": "DATABASE_PW",
             "default_value": "",
             "user_viewable": true,
@@ -209,8 +210,8 @@
             "field_type": "text"
         },
         {
-            "name": "SQL Port",
-            "description": "Port for the SQL connection.",
+            "name": "SQL 移植",
+            "description": "用于 SQL 连接的端口。",
             "env_variable": "DATABASE_PORT",
             "default_value": "3306",
             "user_viewable": true,
@@ -219,8 +220,8 @@
             "field_type": "text"
         },
         {
-            "name": "Database Typ",
-            "description": "The Typ of the Database Ree6 should use!\r\nPossible typs:\r\n- mariadb\r\n- sqlite\r\n- h2\r\n- postgres",
+            "name": "数据库类型",
+            "description": "Ree6 应该使用的数据库类型！\r\n可能的类型：\r\n- 玛利亚德\r\n- SQLite\r\n- H2\r\n- Postgres",
             "env_variable": "DATABASE_TYP",
             "default_value": "sqlite",
             "user_viewable": true,
@@ -229,8 +230,8 @@
             "field_type": "text"
         },
         {
-            "name": "Database Storagefile",
-            "description": "The location of the storagefile if sqlite is being used.",
+            "name": "数据库存储文件",
+            "description": "如果正在使用 sqlite 的话，存储文件的位置。",
             "env_variable": "DATABASE_FILE",
             "default_value": "storage/Ree6.db",
             "user_viewable": true,
@@ -239,8 +240,8 @@
             "field_type": "text"
         },
         {
-            "name": "[DEVELOPER-STUFF] Database Poolsize",
-            "description": "The Database connection pool size!",
+            "name": "[开发者相关内容]数据库池大小",
+            "description": "数据库连接池大小！",
             "env_variable": "DATABASE_POOL",
             "default_value": "10",
             "user_viewable": true,
@@ -249,8 +250,8 @@
             "field_type": "text"
         },
         {
-            "name": "Database host",
-            "description": "The Host address of the Database connection.",
+            "name": "数据库主机",
+            "description": "数据库连接的主机地址。",
             "env_variable": "DATABASE_HOST",
             "default_value": "localhost",
             "user_viewable": true,
@@ -259,8 +260,8 @@
             "field_type": "text"
         },
         {
-            "name": "OpenAI Token",
-            "description": "Your Authentication token that should be used in the AI API calls.",
+            "name": "OpenAI 令牌",
+            "description": "你的认证令牌，应该用于 AI API 调用。",
             "env_variable": "AI_TOKEN",
             "default_value": "OpenAI API-Token",
             "user_viewable": true,
@@ -269,8 +270,8 @@
             "field_type": "text"
         },
         {
-            "name": "OpenAI Url",
-            "description": "The URL that should receive the API calls.",
+            "name": "OpenAI 网址",
+            "description": "应接收 API 调用的 URL。",
             "env_variable": "AI_URL",
             "default_value": "https://api.openai.com/v1/chat/completions",
             "user_viewable": true,
@@ -279,8 +280,8 @@
             "field_type": "text"
         },
         {
-            "name": "OpenAI Model",
-            "description": "The AI model that should be used in the API calls.",
+            "name": "OpenAI 模型",
+            "description": "应用于 API 调用的 AI 模型。",
             "env_variable": "AI_MODEL",
             "default_value": "gpt-3.5-turbo-0301",
             "user_viewable": true,
@@ -289,8 +290,8 @@
             "field_type": "text"
         },
         {
-            "name": "Activity Status",
-            "description": "The Activity status of the Bot that will be shown.",
+            "name": "活动状态",
+            "description": "将显示的机器人的活动状态。",
             "env_variable": "MISC_STATUS",
             "default_value": "ree6.de | %guilds% Servers. (%shard%)",
             "user_viewable": true,
@@ -299,8 +300,8 @@
             "field_type": "text"
         },
         {
-            "name": "Feedback Channel",
-            "description": "The Channel Id of the Feedback channel.",
+            "name": "反馈频道",
+            "description": "反馈通道的频道 ID。",
             "env_variable": "MISC_FEEDBACK",
             "default_value": "0",
             "user_viewable": true,
@@ -309,8 +310,8 @@
             "field_type": "text"
         },
         {
-            "name": "[DEVELOPER-STUFF] Bot Owner Id",
-            "description": "The ID of the Bot Owner, this will be used internally on some checks.",
+            "name": "[开发者相关内容]机器人所有者ID",
+            "description": "机器人所有者的身份证，这将在内部部分检查中使用。",
             "env_variable": "MISC_OWNER",
             "default_value": "321580743488831490",
             "user_viewable": true,
@@ -319,8 +320,8 @@
             "field_type": "text"
         },
         {
-            "name": "Invite Link",
-            "description": "The Invite link to invite the Bot.",
+            "name": "邀请链接",
+            "description": "邀请链接用于邀请机器人。",
             "env_variable": "MISC_INVITE",
             "default_value": "https://invite.ree6.de",
             "user_viewable": true,
@@ -329,8 +330,8 @@
             "field_type": "text"
         },
         {
-            "name": "Predefined Information for AI",
-            "description": "The Information for the AI.",
+            "name": "人工智能预定义信息",
+            "description": "给AI的信息。",
             "env_variable": "MISC_PREDEF",
             "default_value": "You are Ree6 a Discord bot.",
             "user_viewable": true,
@@ -339,8 +340,8 @@
             "field_type": "text"
         },
         {
-            "name": "Support Link",
-            "description": "The Url link for users to receive support.",
+            "name": "支持链接",
+            "description": "用户获取支持的网址链接。",
             "env_variable": "MISC_SUPPORT",
             "default_value": "https://support.ree6.de",
             "user_viewable": true,
@@ -349,8 +350,8 @@
             "field_type": "text"
         },
         {
-            "name": "Website",
-            "description": "The Url to the Website of the Bot.",
+            "name": "网站",
+            "description": "机器人网站的网址。",
             "env_variable": "MISC_WEB",
             "default_value": "https://ree6.de",
             "user_viewable": true,
@@ -359,8 +360,8 @@
             "field_type": "text"
         },
         {
-            "name": "Webinterface",
-            "description": "The Url to the Webinterface.",
+            "name": "网页界面",
+            "description": "Web界面的URL。",
             "env_variable": "MISC_INTERFACE",
             "default_value": "https://cp.ree6.de",
             "user_viewable": true,
@@ -369,8 +370,8 @@
             "field_type": "text"
         },
         {
-            "name": "Record Url",
-            "description": "The Url that uses can access to get their recording.",
+            "name": "记录网址",
+            "description": "使用该网址的URL可以访问以获取他们的录音。",
             "env_variable": "MISC_RECORD",
             "default_value": "https://cp.ree6.de/external/recording",
             "user_viewable": true,
@@ -379,8 +380,8 @@
             "field_type": "text"
         },
         {
-            "name": "Twitch Url",
-            "description": "The Url used to connect a Twitch Account with the Ree6 System.",
+            "name": "Twitch 网址",
+            "description": "用于将 Twitch 账户与 Ree6 系统连接的 URL。",
             "env_variable": "MISC_TWITCH",
             "default_value": "https://cp.ree6.de/external/twitch",
             "user_viewable": true,
@@ -389,8 +390,8 @@
             "field_type": "text"
         },
         {
-            "name": "Advertisment",
-            "description": "The Advertisement in Embed Footers and the rest.",
+            "name": "广告",
+            "description": "嵌入页脚中的广告以及其他内容。",
             "env_variable": "MISC_ADV",
             "default_value": "powered by Tube-hosting",
             "user_viewable": true,
@@ -399,8 +400,8 @@
             "field_type": "text"
         },
         {
-            "name": "Name",
-            "description": "The Name of the Bot.",
+            "name": "名称",
+            "description": "机器人的名字。",
             "env_variable": "MISC_NAME",
             "default_value": "Ree6",
             "user_viewable": true,
@@ -409,8 +410,8 @@
             "field_type": "text"
         },
         {
-            "name": "Shards",
-            "description": "The amount of shards that should be created.",
+            "name": "碎片",
+            "description": "应该创建的碎片数量。",
             "env_variable": "MISC_SHARD",
             "default_value": "1",
             "user_viewable": true,

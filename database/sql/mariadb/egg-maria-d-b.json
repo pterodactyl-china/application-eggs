@@ -5,16 +5,17 @@
         "update_url": null
     },
     "exported_at": "2025-07-04T08:38:00+00:00",
-    "name": "MariaDB",
+    "name": "MariaDB 数据库",
+    "name_en": "MariaDB",
     "author": "danielb@purpleflaghosting.com",
-    "description": "MariaDB is a community-developed, commercially supported fork of the MySQL relational database management system, intended to remain free and open-source software under the GNU General Public.",
+    "description": "MariaDB 是 MySQL 关系型数据库的社区分支，遵循 GNU GPL 保持自由开源，并获得商业支持。",
     "features": null,
     "docker_images": {
-        "MariaDB 11.8 LTS": "ghcr.io\/pterodactyl\/yolks:mariadb_11.8",
-        "MariaDB 11.6": "ghcr.io\/pterodactyl\/yolks:mariadb_11.6",
-        "MariaDB 11.4 LTS": "ghcr.io\/pterodactyl\/yolks:mariadb_11.4",
-        "MariaDB 10.11 LTS": "ghcr.io\/pterodactyl\/yolks:mariadb_10.11",
-        "MariaDB 10.6 LTS": "ghcr.io\/pterodactyl\/yolks:mariadb_10.6"
+        "MariaDB 11.8 LTS": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mariadb_11.8",
+        "MariaDB 11.6": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mariadb_11.6",
+        "MariaDB 11.4 LTS": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mariadb_11.4",
+        "MariaDB 10.11 LTS": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mariadb_10.11",
+        "MariaDB 10.6 LTS": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:mariadb_10.6"
     },
     "file_denylist": [],
     "startup": "${MARIADB_EXECUTABLE}",

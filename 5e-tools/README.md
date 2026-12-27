@@ -1,4 +1,4 @@
-# 5e Tools
-> A suite of tools for 5th Edition Dungeons & Dragons players and Dungeon Masters.
+# 5e 工具
+> 一套专为第五版《龙与地下城》玩家和地下城主准备的工具。
 
-This is a self-hosted mirror of https://5e.tools. It will clone a github repository mirror on install and update on container reboot.
+这是 https://5e.tools. 的自托管镜像，安装时会克隆 GitHub 仓库镜像，重启容器时会更新。

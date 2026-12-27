@@ -1,27 +1,27 @@
 # Grafana
 
-## From the [Grafana](https://github.com/grafana/grafana) GitHub
+## 来自 [Grafana](https://github.com/grafana/grafana) GitHub
 
-The open and composable observability and data visualization platform.
-Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more.
+开放且可组合的可观测性和数据可视化平台。
+可视化来自多个来源的指标、日志和跟踪，如 Prometheus、Loki、Elasticsearch、InfluxDB、Postgres 等。
 
-## Initial credentials
+## 初始资质
 
-After the first start of Grafana, you can login using the following credentials:
+首次启动 Grafana 后，您可以使用以下凭据登录：
 
-- Username: admin
-- Password: admin
+- 用户名：admin
+- 密码：admin
 
-## Update support
+## 更新支持
 
-The egg _should_ keep the data and conf folder when reinstalling. Therefore a reinstallation with "latest" as the selected version can be used to update Grafana.
+预设_应该_在重装时保留data和conf文件夹。因此，重新安装时选定的版本为“最新”，可以用来更新 Grafana。
 
-If you want to reset the server completly, remove the `conf` and `data` directories manually before reinstalling.
+如果您想完全重置服务器，请在重新安装前手动删除 `conf` 和 `data` 目录。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port         | default |
+|端口 |默认 |
 | ------------ | ------- |
-| Webinterface | 3000    |
+|网页界面 |3000 |

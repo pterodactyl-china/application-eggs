@@ -1,13 +1,13 @@
 # haste-server
 
-## Their [Github](https://github.com/seejohnrun/haste-server)
+## 他们的 [Github](https://github.com/seejohnrun/haste-server)
 
-Host your own [Hastebin](https://hastebin.com).
+自己托管 [Hastebin](https://hastebin.com)。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port | default |
+|端口 |默认 |
 | ---- | ------- |
-| Game | 7777    |
+|游戏 |7777 |

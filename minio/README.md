@@ -1,25 +1,25 @@
-# minio s3
+# Minio S3
 
-## Features
+## 特色
 
-Auto generate keys on server creation bypassing default minio keys
+在服务器创建时自动生成密钥，绕过默认 Minio 密钥
 
-## Update
+## 更新
 
-Auto update minio to latest version using "update" startup feature
+使用“更新”启动功能自动将 minio 更新到最新版本
 
-Automatic Key rotation using "rotate" startup feature
+使用“旋转”启动功能实现自动密钥旋转
 
-## Auto Rotate
+## 自动旋转
 
-It's possible to rotate your keys by changing the startup option to "rotate"
+可以通过将启动选项改成“旋转”来旋转按键。
 
-Once this is changed restart your server and it will automatically move your current keys to old and create your new keys
+更改后，重启服务器，它会自动将当前密钥移至旧密钥并创建新密钥
 
-Be sure to change your startup back to "normal" once you have started your server using "rotate". This will ensure that you don't accidentally rotate your keys twice
+在你用“旋转”启动服务器后，一定要把启动模式改回“正常”。这样可以确保你不会不小心把钥匙旋转两次
 
-## Known Issues
+## 已知问题
 
-Double encryption may occur if you manually manipulate files in the keys directory
+如果您手动操作密钥目录中的文件，可能会发生双重加密
 
-### Key rotation is handled automatically, DO NOT manually delete files in keys directory
+### 密钥轮换是自动处理的，请不要手动删除密钥目录中的文件

@@ -1,11 +1,11 @@
-# parkertron
+# 帕克创
 
-## Their [Github](https://github.com/parkervcp/parkertron)
+## 他们的 [Github](https://github.com/parkervcp/parkertron)
 
-Purely a chatbot. Not even a smart one.
+纯粹的聊天机器人。甚至不是聪明的。
 
-Runs the Pterodactyl `@support bot`
+运行 Pterodactyl `@support bot`
 
-## Server Ports
+## 服务器端口
 
-There are no ports required for parkertron
+Parkertron 不需要端口

@@ -1,8 +1,8 @@
-# TeamSpeak3 Bots
+# TeamSpeak3 机器人
 
-## Some of these bots support other services but are primarily TeamSpeak3 bots
+## 其中一些机器人支持其他服务，但主要是 TeamSpeak3 机器人
 
 ### [JTS3ServerMod](jts3servermod)
 
 [JTS3ServerMod](https://www.stefan1200.de/forum/index.php?topic=2.0)
-Please Check their site for an in depth on the bot.
+请查看他们的网站，了解该机器人的详细信息。

@@ -1,19 +1,19 @@
-# SFTP Storage Share
+# SFTP 存储共享
 
-### Description
+### 描述
 
-A simple "empty" egg that acts as a private SFTP storage share by utilizing Pterodactyl's built in SFTP system for servers. Sub-users can be added to the server by the owner to allow additional people to access the share. "Starting" the server performs no actions and it should be left off.
+一个简单的“空”预设，通过利用Pterodactyl内置的服务器SFTP系统，作为私有的SFTP存储共享。所有者可以向服务器添加子用户，以便更多人访问共享。“启动”服务器不会执行任何操作，应该将其关闭。
 
-You can access the SFTP server using your favourite SFTP client and the SFTP login information found under the "Settings" tab of the server.
-
-___
-
-### Server Ports
-
-Pterodactyl may force you to assign a port to the server but it will not be used and can be any port. The only port that will be used will be the SFTP port assigned to the node the server is running on.
+您可以使用您最喜欢的 SFTP 客户端以及服务器“设置”选项卡下的 SFTP 登录信息访问 SFTP 服务器。
 
 ___
 
-### Known Issues
+### 服务器端口
 
-- Pterodactyl currently does not enforce server storage size when the server is not running. Therefore, because this "server" does not run, the Disk Space setting when creating the server will not be enforced and caution should be used when deploying this solution to un-trusted end-users.
+Pterodactyl 可能会强制你为服务器分配一个 端口，但它不会被使用，而且可以是任何 端口。唯一会使用的 端口 将是分配给服务器运行节点的 SFTP 端口。
+
+___
+
+### 已知问题
+
+- Pterodactyl 目前在服务器未运行时无法强制执行服务器存储容量。因此，由于此“服务器”不会运行，创建服务器时的磁盘空间设置将不会被强制执行，部署此解决方案给不受信任的终端用户时应谨慎。

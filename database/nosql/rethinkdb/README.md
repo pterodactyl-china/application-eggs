@@ -2,20 +2,20 @@
 
 ## [Website](https://rethinkdb.com/)
 
-The open-source database for the realtime web
-## Notes
+实时网络的开源数据库
+## 注释
 
-- The web dashboard by default is disabled (remove the ` --no-http-admin` flag from startup to enable).
-- It defaults bind to 0.0.0.0 what is all interfaces so it is public availble.
-- On first start a admin pasword is randomly generated.
+- 网页仪表板默认禁用（请在启动时移除 ` --no-http-admin` 标志以启用）。
+- 它默认绑定为0.0.0.0，也就是所有接口，所以是公开可用的。
+- 第一次开始时，行政剑会随机生成。
 
 
-### Server Ports
+### 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| cluster | 25567   |
-| driver  | 25568   |
-| http    | 25569   |
+|集群 |25567 |
+|司机 |25568 |
+|http |25569 |

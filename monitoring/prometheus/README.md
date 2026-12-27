@@ -1,19 +1,19 @@
-# Prometheus
+# 普罗米修斯
 
-## From the [Prometheus](https://github.com/prometheus/prometheus) GitHub repository
+## 来自 [Prometheus](https://github.com/prometheus/prometheus) GitHub 存储库
 
-The Prometheus monitoring system and time series database.
+普罗米修斯监测系统和时间序列数据库。
 
-## Resource consumption
+## 资源消耗
 
-As Prometheus is a monitoring software that saves data in a timeseries database, it can take up massive amounts of disk space. Due to Prometheus design, a huge memory consumption is also possible.
-To get started, a minimum of 3GB RAM and >=2.5GB disk space is recommended.
-Keep in mind that those numbers can grow pretty quick for large monitored environments!
+由于Prometheus是一款将数据保存在时间序列数据库中的监控软件，因此可能会占用大量磁盘空间。由于普罗米修斯的设计，内存消耗也有可能非常高。
+开始时，建议至少 3GB 内存和 >=2.5GB 磁盘空间。
+请记住，这些数字在大型监控环境中增长得很快！
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port              | default |
+|端口 |默认 |
 |-------------------|---------|
-| Prometheus server | 9090    |
+|Prometheus 服务器 |9090 |

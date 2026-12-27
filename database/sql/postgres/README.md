@@ -1,19 +1,19 @@
 # PostgreSQL
 
-## From their [Website](https://www.postgresql.org/)
+## 来自他们的 [Website](https://www.postgresql.org/)
 
-The World's Most Advanced Open Source Relational Database
+世界上最先进的开源关系数据库
 
-## Minimum RAM warning
+## 最低内存警告
 
-2 Gigabytes minimum recommended
+建议最低 2 GB 内存
 
-See here <https://www.commandprompt.com/blog/postgresql_mininum_requirements/>
+请参见 <https://www.commandprompt.com/blog/postgresql_mininum_requirements/>
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Server  |  5432   |
+|服务器 | 5432 |

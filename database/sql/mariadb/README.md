@@ -1,20 +1,20 @@
 # MariaDB
 
-## From their [Website](https://mariadb.org/)
+## 来自他们的 [Website](https://mariadb.org/)
 
-One of the most popular database servers. Made by the original developers of MySQL.
-Guaranteed to stay open source.
+最受欢迎的数据库服务器之一。由MySQL的原始开发者制作。
+保证保持开源状态。
 
-## Minimum RAM warning
+## 最低内存警告
 
-There is no actual minimum suggested for MariaDB.
+MariaDB目前没有实际建议的最低标准。
 
-See here <https://mariadb.com/kb/en/library/mariadb-hardware-requirements/>
+请参见 <https://mariadb.com/kb/en/library/mariadb-hardware-requirements/>
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Server  |  3306   |
+|服务器 | 3306 |

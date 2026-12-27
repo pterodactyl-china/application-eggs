@@ -1,6 +1,6 @@
 # Aoede
 
-### Authors / Contributors
+### 作者 / 贡献者
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
 <table>
@@ -17,12 +17,12 @@
 </table>
 <!-- markdownlint-enable -->
 <!-- prettier-ignore-end -->
-Special thanks to Red-Thirten for providing most of the installation script and to TubaApollo & QuintenQVD0 for the Muse egg that helped build most of this one !
+特别感谢 Red-Thirten 提供大部分安装脚本，也感谢 TubaApollo 和 QuintenQVD0 提供 Muse 预设，他们帮助构建了大部分这个版本！
 
-## Their [Github](https://github.com/codetheweb/aoede)
+## 他们的 [Github](https://github.com/codetheweb/aoede)
 
-Aoede is a Discord music bot that directly streams from Spotify to Discord. The only interface is Spotify itself.
+Aoede 是一个 Discord 音乐机器人，直接从 Spotify 串流到 Discord。唯一的界面就是 Spotify 本身。
 
-## Server Ports
+## 服务器端口
 
-There are no ports required for the Aoede bot
+Aoede 机器人不需要端口

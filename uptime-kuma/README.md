@@ -1,43 +1,43 @@
 # Uptime Kuma
 
-## Author & Contributers
-| Name        | Github Profile  | Buy me a Coffee |
+## 作者与撰稿人
+|姓名 |GitHub 个人资料 |请我喝杯咖啡 |
 | ------------- |-------------|-------------|
-|   gOOvER   | https://github.com/gOOvER | [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
+|gOOvER |https://github.com/gOOvER |[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/B0B351D0Q) |
 
-## Description
-Uptime Kuma is an easy-to-use self-hosted monitoring tool 
-Egg is based on parkers generic nodejs egg
+## 描述
+Uptime Kuma 是一款易于使用的自托管监控工具
+预设基于 Parker 通用 nodejs 预设
 
-## Links
-Github: https://github.com/louislam/uptime-kuma
+## 链接
+GitHub：https://github.com/louislam/uptime-kuma
 
-## Admin & login
-After installation and successful start, browse to your <ip>:<port> and setup the Admin.
+## 管理员与登录
+安装并成功启动后，浏览到你的 <ip>：<port> 并设置管理员。
 
-## Server Ports
+## 服务器端口
 
-Uptime Kuma requires 1 port. You can choose any port you want
+Uptime Kuma 需要 1 个端口。您可以选择任何您想要的端口
 
-| Port    | default       |
+|端口 |默认 |
 |---------|---------------|
-| default |     3000      |
+|默认 |    3000 |
 
-## Cloudflared, Apprise & Chromium
+## Cloudflared、Apprise 和 Chromium
 
-The latest image provides support for Cloudflared and Apprise.
+最新镜像支持 Cloudflared 和 Apprise。
 
 ### Cloudflared
-With Cloudflared it is possible to create a proxy over Cloudflare without having to use an nginx proxy. More info here:
+使用 Cloudflare 可以直接在 Cloudflare 上创建代理，而无需使用 nginx 代理。更多信息请见此处：
 https://github.com/louislam/uptime-kuma/wiki/Reverse-Proxy-with-Cloudflare-Tunnel
 
-### Apprise
-Apprise provides notifications for all kinds of services. Uptime Kuma has a built-in support for Apprise.
-More info's here:
+### 请通知
+Apprise 为各种服务提供通知。Uptime Kuma 内置支持 Apprise。
+更多信息在这里：
 https://github.com/caronc/apprise#supported-notifications
 
-### Monitor HTTP(s) - Browser Engine (Chromium) 
-The image supports the monitor "HTTP(s) - Browser Engine". 
-To use this monitor, enter the following path in the settings under "General -> Chrome/Chromium Executable" (at the bottom):
+### 监控 HTTP（s） - 浏览器引擎（Chromium）
+该图像支持“HTTP（s） - 浏览器引擎”显示器。
+要使用此显示器，请在设置底部的“常规 -> Chrome/Chromium 可执行文件”下输入以下路径：
 
 /usr/bin/chromium-browser

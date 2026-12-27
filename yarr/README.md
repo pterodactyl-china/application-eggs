@@ -1,17 +1,17 @@
 # Yar
 
-## From their [Github](https://github.com/nkanaev/yarr)
+## 来自他们的 [Github](https://github.com/nkanaev/yarr)
 
-Host your own web based RSS feed aggregator `yarr`.
+托管你自己的基于网络的 RSS 订阅汇总器 `yarr`。
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| App     | 7070    |
+|应用 |7070 |
 
-### Notes
+### 注释
 
-7070 is the default port, but any port can be used.
+7070 是默认端口，但任何端口都可以使用。

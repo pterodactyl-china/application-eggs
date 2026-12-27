@@ -1,18 +1,18 @@
 # NATS
 
-## From the [NATS](https://nats.io/) website
+## 摘自 [NATS](https://nats.io/) 网站
 
-NATS is a connective technology built for the ever increasingly hyper-connected world. It is a single technology that enables applications to securely communicate across any combination of cloud vendors, on-premise, edge, web and mobile, and devices. NATS consists of a family of open source products that are tightly integrated but can be deployed easily and independently. NATS is being used globally by thousands of companies, spanning use-cases including microservices, edge computing, mobile, IoT and can be used to augment or replace traditional messaging.
+NATS是一种为日益高度互联的世界打造的连接技术。它是一项单一技术，使应用能够在任意组合的云供应商、本地部署、边缘、网页和移动端以及设备之间安全通信。NATS 由一系列紧密集成但可轻松独立部署的开源产品组成。NATS已被全球数千家公司使用，应用场景涵盖微服务、边缘计算、移动、物联网，并可用于增强或替代传统消息传递。
 
-## Configuration
+## 配置
 
-Set the username/password or auth token configuration under the start variables
+在起始变量下设置用户名/密码或认证令牌配置
 
 
-### Server Ports
+### 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port            | default |
+|端口 |默认 |
 | --------------- | ------- |
-| Client Port | 4222    |
+|客户端端口 |4222 |

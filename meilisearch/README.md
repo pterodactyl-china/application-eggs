@@ -1,7 +1,7 @@
 # [Meilisearch](https://www.meilisearch.com/)
 
-An open-source, lightning-fast, and hyper-relevant search engine that fits effortlessly into your workflow.
+一个开源、闪电般快速且高度相关的搜索引擎，轻松融入您的工作流程。
 
-## Server Ports
+## 服务器端口
 
-One port needs to be allocated to run Meilisearch.
+需要分配一个端口来运行 Meilisearch。

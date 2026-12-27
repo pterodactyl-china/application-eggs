@@ -1,24 +1,24 @@
 # SinusBot
 
-## Their [Site](https://www.sinusbot.com/)
+## 他们的 [Site](https://www.sinusbot.com/)
 
-Listen to your favorite music together with all of your friends
+和所有朋友一起聆听你最喜欢的音乐
 
-Welcome the Simple, Elegant & great sounding TS3- and Discord-Bot!
+欢迎简洁、优雅且音质出色的 TS3 和 Discord-Bot！
 
-## First startup
+## 首次创业
 
-On first startup wait until this message in the console appears: `TSClient quit.` Then press restart. 
-Now the SinusBot will fully startup and you can login to the WebUI.
+首次启动时等待，直到控制台出现以下消息：`TSClient quit.`，然后按重新启动键。
+现在 SinusBot 会完全启动，你可以登录 WebUI 了。
 
-## Server Ports
+## 服务器端口
 
-1 port is required to run SinusBot.
+运行 SinusBot 需要 1 个端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 8087    |
+|游戏 |8087 |
 
-## Side notes
+## 附注
 
-This uses a custom image.
+这使用自定义图像。

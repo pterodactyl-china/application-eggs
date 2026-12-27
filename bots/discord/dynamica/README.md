@@ -1,8 +1,8 @@
 # Dynamica
 
-## Their [Github](https://github.com/dynamicabot/dynamica-v2)
+## 他们的 [Github](https://github.com/dynamicabot/dynamica-v2)
 
-An easy-to-use dynamic voice channel bot.
+一款易于使用的动态语音频道机器人。
 
-## Port
-You will manual have to change the web port in the src/main.ts on line 24.
+## 端口
+你需要手动更改 src/main.ts 第 24 行的网页端口。

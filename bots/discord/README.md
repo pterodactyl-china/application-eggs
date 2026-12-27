@@ -1,64 +1,64 @@
-# Discord Bots
+# Discord 机器人
 
-## Some of these bots support other services but are primarily Discord bots
+## 其中一些机器人支持其他服务，但主要是 Discord 机器人
 
 ### [Aoede](aoede)
 
 [codetheweb/aoede](https://github.com/codetheweb/aoede)
-🎧 a self-hosted Spotify → Discord music bot
+🎧 一个自托管的 Spotify → Discord 音乐机器人
 
 ### [Bastion](bastion)
 
 [TheBastionBot/Bastion](https://github.com/TheBastionBot/Bastion)
-Give awesome perks to your Discord server!
+给你的Discord服务器送超棒的福利吧！
 
 ### [Corpbot](corpbot)
 
 [corpnewt/CorpBot.py](https://github.com/corpnewt/CorpBot.py)
-A very clumsy python bot for discord
+一个非常笨拙的Python机器人，适用于Discord
 
 ### [FragBot](fragbot)
 
 [fragforce/fragbot](https://github.com/fragforce/fragbot)
-The bot that runs as the fragforce `@Fragbot` offering looking-for-group services for now
+目前以 fragforce `@Fragbot` 的名义运行的机器人，提供寻找群组服务
 
 ### [Game Server Watcher](game-server-watcher)
 
 [a-sync/game-server-watcher](https://github.com/a-sync/game-server-watcher)
-A simple discord/telegram/slack bot that can be hosted on a free service to monitor your game servers and players in style. 😎
+一个简单的 Discord/telegram/Slack 机器人，可以托管在免费服务上，用来风格地监控你的游戏服务器和玩家。😎
 
 ### [JMusicBot](jmusicbot)
 
 [jagrosh/MusicBot](https://github.com/jagrosh/MusicBot)
-A Discord music bot that's easy to set up and run yourself!
+一款易于自行设置和运行的 Discord 音乐机器人！
 
 ### [Muse](muse)
 
 [codetheweb/muse](https://github.com/codetheweb/muse)
-🎧 a self-hosted midwestern Discord music bot that doesn't suck
+🎧 一款自托管的中西部Discord音乐机器人，而且不烂
 
 ### [parkertron](parkertron)
 
 [parkervcp/parkertron](https://github.com/parkervcp/parkertron)
-The bot that runs as the pterodactyl `@Support Bot`
+作为 pterodactyl `@Support Bot` 运行的机器人
 
 ### [PixelBot](pixelbot)
 
 [possatti/pixelbot](https://github.com/possatti/pixelbot)
-No longer actively developed.
-Was used to test python services.
+已不再积极开发。
+用于测试 Python 服务。
 
 ### [RedBot](redbot)
 
 [Cog-Creators/Red-DiscordBot](https://github.com/Cog-Creators/Red-DiscordBot)
-A multifunction Discord bot
+一个多功能的 Discord 机器人
 
 ### [Ree6](ree6)
 
 [Ree6-Applications](https://github.com/Ree6-Applications/Ree6)
-All-in-one, open source and 100% free Discord Bot! 
+一体化、开源且 100% 免费的 Discord 机器人！
 
 ### [SinusBot](sinusbot)
 
 [SinusBot](https://www.sinusbot.com/)
-Please Check their site for an in depth on the bot.
+请查看他们的网站，了解该机器人的详细信息。

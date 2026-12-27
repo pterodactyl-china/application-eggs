@@ -1,9 +1,9 @@
 # LanguageTool
 
-LanguageTool is an Open Source proofreading software for English, French, German, Polish, Russian, [and more than 20 other languages](https://languagetool.org/languages/). It finds many errors that a simple spell checker cannot find.
+LanguageTool 是一款开源校对软件，适用于英语、法语、德语、波兰语、俄语和 [and more than 20 other languages](https://languagetool.org/languages/)。它能发现许多简单的拼写检查器都无法发现的错误。
 
-View https://languagetool.org for more information.
+更多信息请查看 https://languagetool.org。
 
-Requires one port for comunication.
+需要一个端口进行通信。
 
-Try `addr:port/v2/check?language=en-US&text=this+is+a+test` to test
+试试 `addr:port/v2/check?language=en-US&text=this+is+a+test` 来测试

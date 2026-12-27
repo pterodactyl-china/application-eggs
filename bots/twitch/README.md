@@ -1,15 +1,15 @@
-# Twitch Bots
+# Twitch机器人
 
-## Some of these bots support other services but are primarily Twitch bots
+## 其中一些机器人支持其他服务，但主要是 Twitch 机器人
 
 ### [PhantomBot](phantombot)
 
 [Website](https://phantombot.github.io/PhantomBot/)
 [GitHub](https://github.com/phantombot/PhantomBot)
-PhantomBot is an actively developed open source interactive Twitch bot with a vibrant community that provides entertainment and moderation for your channel, allowing you to focus on what matters the most to you - your game and your viewers.
+PhantomBot 是一款积极开发的开源互动 Twitch 机器人，拥有充满活力的社区，为您的频道提供娱乐和管理，让您专注于对您最重要的——游戏和观众。
 
 ### [SogeBot](sogebot)
 
 [Website](https://sogebot.xyz)
 [GitHub](https://github.com/sogebot/sogeBot)
-Free Twitch Bot built on Node.js
+基于 Node.js 构建的免费 Twitch 机器人

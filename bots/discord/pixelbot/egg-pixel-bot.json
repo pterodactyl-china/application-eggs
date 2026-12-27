@@ -5,12 +5,13 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:44:06+00:00",
-    "name": "pixel-bot",
+    "name": "pixel-bot Discord 机器人",
+    "name_en": "pixel-bot",
     "author": "parker@parkervcp.com",
-    "description": "A Discord bot written in Python using discord.py\r\n\r\nhttps://github.com/Ispira/pixel-bot",
+    "description": "使用 Python 与 discord.py 编写的 Discord 机器人。\r\n\r\nhttps:\/\/github.com\/Ispira\/pixel-bot",
     "features": null,
     "docker_images": {
-        "ghcr.io/pterodactyl/yolks:python_3.7_debian": "ghcr.io/pterodactyl/yolks:python_3.7_debian"
+        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:python_3.7": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:python_3.7"
     },
     "file_denylist": [],
     "startup": "/usr/local/bin/python bot.py",
@@ -24,13 +25,13 @@
         "installation": {
             "container": "python:3.7-alpine",
             "entrypoint": "ash",
-            "script": "#!/bin/ash\r\n# Pixel Bot Installation Script\r\n#\r\n# Server Files: /mnt/server\r\napk add --no-cache git gcc g++ libffi-dev make\r\n\r\ncd /mnt/server\r\n\r\necho \"Cloning pixel-bot repo\"\r\ngit clone https://github.com/Ispira/pixel-bot.git .\r\n\r\necho \"Installing python requirements into folder\"\r\npip install -U --target $(pwd) discord imgurpython xkcd pynacl\r\n\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
+            "script": "#!\/bin\/ash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# Pixel Bot Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\napk add --no-cache git gcc g++ libffi-dev make\r\n\r\ncd \/mnt\/server\r\n\r\necho \"Cloning pixel-bot repo\"\r\ngit clone https:\/\/github.com\/Ispira\/pixel-bot.git .\r\n\r\necho \"Installing python requirements into folder\"\r\npip install -U --target $(pwd) discord imgurpython xkcd pynacl\r\n\r\n\r\n## install end\r\necho \"-----------------------------------------\"\r\necho \"Installation completed...\"\r\necho \"-----------------------------------------\""
         }
     },
     "variables": [
         {
-            "name": "Owner Discord UID",
-            "description": "The Discord UID of the bot owner.",
+            "name": "拥有者 Discord UID",
+            "description": "机器人所有者的 Discord UID。",
             "env_variable": "OWNER_UID",
             "default_value": "copy from discord",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Discord Bot Token",
-            "description": "Get the app token from https://discordapp.com/developers/applications/me",
+            "name": "Discord 机器人令牌",
+            "description": "从 https:\/\/discordapp.com\/developers\/applications\/me 获取应用令牌",
             "env_variable": "BOT_TOKEN",
             "default_value": "get from discord developers",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Bot Name",
-            "description": "The name that you want set for the bot",
+            "name": "机器人名称",
+            "description": "您希望为机器人设置的名称",
             "env_variable": "BOT_NAME",
             "default_value": "Ispyra",
             "user_viewable": true,
@@ -60,7 +61,7 @@
         },
         {
             "name": "Imgur API ID",
-            "description": "Add your Imgur API client_id if you want. \r\n\r\nhttps://api.imgur.com/oauth2/addclient",
+            "description": "如果你愿意，可以添加你的 Imgur API client_id。\r\n\r\nhttps:\/\/api.imgur.com\/oauth2\/addclient",
             "env_variable": "IMGUR_KEY",
             "default_value": "",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "Imgur Secret",
-            "description": "Add your Imgur API client_secret if you want. \r\n\r\nhttps://api.imgur.com/oauth2/addclient",
+            "name": "Imgur 密钥",
+            "description": "如果你愿意，可以添加你的 Imgur API client_secret。\r\n\r\nhttps:\/\/api.imgur.com\/oauth2\/addclient",
             "env_variable": "IMGUR_SECRET",
             "default_value": "",
             "user_viewable": true,

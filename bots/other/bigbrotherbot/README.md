@@ -1,11 +1,11 @@
-# Big Brother Bot
+# 老大哥机器人
 
-## From their [Github](https://github.com/BigBrotherBot/big-brother-bot)
+## 来自他们的 [Github](https://github.com/BigBrotherBot/big-brother-bot)
 
-Big Brother Bot B3 is a complete and total server administration package for online games. B3 is designed primarily to keep your server free from the derelicts of online gaming, but offers more, much more
+《老大哥机器人B3》是一款完整且全面的网络游戏服务器管理包。B3 的主要设计目的是让你的服务器远离网络游戏的废墟，但实际上它提供了更多、更多
 
-## Server Ports
+## 服务器端口
 
-No ports are required to run Big Brother Bot. You can assign a random port to the bot.
+运行《老大哥机器人》不需要端口。你可以给机器人分配一个随机端口。
 
-### Mods/Plugins may require ports to be added to the server
+### Mod/Plugin可能需要在服务器上添加端口

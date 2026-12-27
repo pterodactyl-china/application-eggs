@@ -1,17 +1,17 @@
 # Elasticsearch
 
-## From the [Elasticsearch](https://github.com/elastic/elasticsearch) GitHub
+## 来自 [Elasticsearch](https://github.com/elastic/elasticsearch) GitHub
 
-Run [Elasticsearch](https://github.com/elastic/elasticsearch) on any machine anywhere and access it in the browser.
+在任意一台机器上运行 [Elasticsearch](https://github.com/elastic/elasticsearch)，然后在浏览器中访问。
 
-## vm.max_map_count requirement
+## vm.max_map_count 要求
 
-Please follow this for the vm.max_map_count requirement: <https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_set_vm_max_map_count_to_at_least_262144>
+请按照以下步骤满足vm.max_map_count的要求：<https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_set_vm_max_map_count_to_at_least_262144>
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port | default |
+|端口 |默认 |
 | ---- | ------- |
-| Game | 9200    |
+|游戏 |9200 |

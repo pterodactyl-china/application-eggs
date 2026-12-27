@@ -1,7 +1,7 @@
-# Rathole
-A secure, stable and high-performance reverse proxy for NAT traversal, written in Rust
+# 拉索尔
+一个安全、稳定且高性能的NAT穿越反向代理，用Rust编写
 
-rathole, like frp and ngrok, can help to expose the service on the device behind the NAT to the Internet, via a server with a public IP.
+rathole 和 frp 和 ngrok 一样，可以通过拥有公共 IP 的服务器，将位于 NAT 后方设备上的服务暴露给互联网。
 
-## This egg only includes server side of rathole
-Please refer to https://github.com/rapiz1/rathole for more information about rathole
+## 这个预设只包含 rathole 的服务器端
+有关rathole的更多信息，请参阅https://github.com/rapiz1/rathole

@@ -1,51 +1,51 @@
-# Owncast
+# 自播节目
 
-## From the [Owncast](https://owncast.online) website
+## 摘自 [Owncast](https://owncast.online) 网站
 
-Owncast is a self-hosted live video and web chat server for use with existing popular broadcasting software.
+Owncast 是一个自托管的直播视频和网络聊天服务器，用于配合现有的流行广播软件使用。
 
-## Installation
+## 安装
 
-Follow the common egg installation guide to install the egg on your Pterodactyl instance.
-When setting up a server, the version set in the varaible will be used, default is 0.0.11.
+按照通用的预设安装指南在您的 Pterodactyl 实例上安装预设。
+在设置服务器时，将使用变量中设置的版本，默认为 0.0.11。
 
-## Configuration
+## 配置
 
-Configuring Owncast in Pterodactyl can be done by using the command line switches:
-* -backupdir string
-	* Directory where backups will be written to
-* -database string
-	* Path to the database file.
+在 Pterodactyl 中配置 Owncast 可以通过以下命令行开关完成：
+* -备份dir字符串
+	* 将要写入备份的目录
+* -数据库字符串
+	* 数据库文件的路径。
 * -enableDebugFeatures
-	* Enable additional debugging options.
+	* 启用其他调试选项。
 * -enableVerboseLogging
-	* Enable additional logging.
-* -logdir string
-	* Directory where logs will be written to
-* -restoreDatabase string
-	* Restore an Owncast database backup
+	* 启用额外的日志记录。
+* -logdir 字符串
+	* 日志将被写入的目录
+* -restoreDatabase 字符串
+	* 恢复 Owncast 数据库备份
 * -rtmpport int
-	* Set listen port for the RTMP server
-* -streamkey string
-	* Set your stream key/admin password
-* -webserverip string
-	* Force web server to listen on this IP address
-* -webserverport string
-	* Force the web server to listen on a specific port
+	* 为 RTMP 服务器设置监听端口
+* -streamkey 字符串
+	* 设置您的流密钥/管理员密码
+* -webserverip 字符串
+	* 强制 Web 服务器监听此 IP 地址
+* -webserverport 字符串
+	* 强制 Web 服务器监听特定端口
 
 
 
-## Update support
+## 更新支持
 
-The egg _should_ keep the `data` folder when reinstalling, to prevent destroying the configuration by accident.
+预设_应_在重新安装时保留 `data` 文件夹，以防止意外破坏配置。
 
-If you want to reset the server completly, remove the `data` directory manually before reinstalling.
+如果您想彻底重置服务器，请在重新安装前手动删除 `data` 目录。
 
-### Server Ports
+### 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port            | default |
+|端口 |默认 |
 | --------------- | ------- |
-| Webserver 	  | 8090    |
-| RTMP 			  | 8091 	|
+|Webserver |8090 |
+|RTMP |8091 |

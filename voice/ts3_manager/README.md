@@ -1,17 +1,17 @@
-# TS3 Manager
+# TS3 管理器
 
 ## [Website](https://www.ts3.app/)
 
-TS3 Manager is a simple and lightwight webbased Teamspeak Webinterface
+TS3 Manager 是一个简单且轻便的基于 Teamspeak 的网页界面
 
-### Install notes
+### 安装说明
 
-Connect with your IP from your Pteroserver and the assigned Port. Add your IP to TS Server Withlist
+通过 Pteroserver 和分配的端口使用 IP 连接。将您的 IP 添加到 TS 服务器 Withlist
 
-### Server Ports
+### 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Game    | 3000    |
+|游戏 |3000 |

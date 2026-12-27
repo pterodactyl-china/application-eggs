@@ -5,12 +5,13 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:44:12+00:00",
-    "name": "Dynamica",
+    "name": "Dynamica 动态语音频道机器人",
+    "name_en": "Dynamica",
     "author": "sebastian.pietschner@gmail.com",
-    "description": "An easy-to-use dynamic voice channel bot.",
+    "description": "易用的动态语音频道机器人。",
     "features": null,
     "docker_images": {
-        "Nodejs 18": "ghcr.io/pterodactyl/yolks:nodejs_18_debian"
+        "Nodejs 18": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18"
     },
     "file_denylist": [],
     "startup": "npx prisma migrate deploy \u0026\u0026 yarn start",
@@ -29,8 +30,8 @@
     },
     "variables": [
         {
-            "name": "Database Path",
-            "description": "The path in which to create the sqlite database.",
+            "name": "数据库路径",
+            "description": "创建 sqlite 数据库的路径。",
             "env_variable": "DATABASE_URL",
             "default_value": "file:/home/container/dynamica/db.sqlite",
             "user_viewable": true,
@@ -39,8 +40,8 @@
             "field_type": "text"
         },
         {
-            "name": "Token",
-            "description": "The token for the discord bot.",
+            "name": "令牌",
+            "description": "Discord机器人的令牌。",
             "env_variable": "TOKEN",
             "default_value": "",
             "user_viewable": true,
@@ -49,8 +50,8 @@
             "field_type": "text"
         },
         {
-            "name": "Guild ID",
-            "description": "Add only if using the bot in a single guild.",
+            "name": "服务器组 ID",
+            "description": "只有在单个公会中使用机器人时才添加。",
             "env_variable": "GUILD_ID",
             "default_value": "",
             "user_viewable": true,
@@ -60,7 +61,7 @@
         },
         {
             "name": "Sentry DSN",
-            "description": "The DSN for Sentry.",
+            "description": "Sentry 的 DSN。",
             "env_variable": "SENTRY_DSN",
             "default_value": "",
             "user_viewable": true,
@@ -69,8 +70,8 @@
             "field_type": "text"
         },
         {
-            "name": "MQTT URL",
-            "description": "The URL for the MQTT broker.",
+            "name": "MQTT 连接地址",
+            "description": "MQTT 代理的 URL。",
             "env_variable": "MQTT_URL",
             "default_value": "",
             "user_viewable": true,
@@ -79,8 +80,8 @@
             "field_type": "text"
         },
         {
-            "name": "MQTT Username",
-            "description": "The username for the MQTT broker.",
+            "name": "MQTT 用户名",
+            "description": "MQTT 经纪人的用户名。",
             "env_variable": "MQTT_USER",
             "default_value": "",
             "user_viewable": true,
@@ -89,8 +90,8 @@
             "field_type": "text"
         },
         {
-            "name": "MQTT Password",
-            "description": "The password for the MQTT broker.",
+            "name": "MQTT 密码",
+            "description": "MQTT 代理的密码。",
             "env_variable": "MQTT_PASS",
             "default_value": "",
             "user_viewable": true,

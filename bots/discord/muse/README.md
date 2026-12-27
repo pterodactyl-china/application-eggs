@@ -1,6 +1,6 @@
-# Muse
+# 缪斯
 
-### Authors / Contributors
+### 作者 / 贡献者
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
 <table>
@@ -34,10 +34,10 @@
 <!-- markdownlint-enable -->
 <!-- prettier-ignore-end -->
 
-## Their [Github](https://github.com/codetheweb/muse)
+## 他们的 [Github](https://github.com/codetheweb/muse)
 
-Muse is a highly-opinionated midwestern self-hosted Discord music bot that doesn't suck.
+Muse 是一个观点强烈的中西部自托管 Discord 音乐机器人，而且并不糟糕。
 
-## Server Ports
+## 服务器端口
 
-There are no ports required for the Muse bot
+Muse 机器人不需要端口

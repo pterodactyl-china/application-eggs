@@ -1,17 +1,17 @@
 # TeamSpeak ARM64
 
-## From their [Website](https://www.teamspeak.com/)
+## 来自他们的 [Website](https://www.teamspeak.com/)
 
 
-## Server Ports
+## 服务器端口
 
-Ports required to run the server in a table format.
+以表格格式运行服务器所需的端口。
 
-| Port    | default |
+|端口 |默认 |
 |---------|---------|
-| Voice   | 9987    |
-| Query   | 10011   |
-| File    | 30033   |
+|语音 |9987 |
+|查询 |10011 |
+|文件 |30033 |
 
 ### arm64
-* The arm64 may not perform as expected due to the amd64 to arm emulaton.
+* 由于 AMD64 用于 Arm Emulaton，arm64 可能表现不如预期。

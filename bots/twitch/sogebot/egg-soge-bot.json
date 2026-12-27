@@ -5,12 +5,13 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:44:08+00:00",
-    "name": "SogeBot",
+    "name": "SogeBot Twitch 机器人",
+    "name_en": "SogeBot",
     "author": "eggs@goover.dev",
-    "description": "sogeBot - Free Twitch Bot built on Node.js https://sogebot.xyz/",
+    "description": "sogeBot —— 基于 Node.js 的免费 Twitch 机器人。https:\/\/sogebot.xyz\/",
     "features": null,
     "docker_images": {
-        "ghcr.io/pterodactyl/yolks:nodejs_18_debian": "ghcr.io/pterodactyl/yolks:nodejs_18_debian"
+        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18"
     },
     "file_denylist": [],
     "startup": "npm start",
@@ -29,8 +30,8 @@
     },
     "variables": [
         {
-            "name": "Version",
-            "description": "Version to install. Latest will install the latest available version.",
+            "name": "版本",
+            "description": "要安装的版本。最新版本将安装最新可用版本。",
             "env_variable": "VERSION",
             "default_value": "latest",
             "user_viewable": true,

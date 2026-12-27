@@ -2,7 +2,7 @@
 
 ___
 
-## Authors / Contributors
+## 作者 / 贡献者
 
 <!-- prettier-ignore-start -->
 <!-- markdownlint-disable -->
@@ -55,40 +55,40 @@ ___
 
 ___
 
-## Bot Description & Features
+## 机器人描述与功能
 
-From the developer's [Github](https://github.com/jagrosh/MusicBot):
-> A Discord music bot that's easy to set up and run yourself!
+摘自开发者的 [Github](https://github.com/jagrosh/MusicBot)：
+> 一款易于自行设置和运行的 Discord 音乐机器人！
 
-- Easy to run
-- Fast loading of songs
-- No external keys needed (besides a Discord Bot token)
-- Smooth playback
-- Server-specific setup for the "DJ" role that can moderate the music
-- Clean and beautiful menus
-- Supports many sites, including YouTube, Soundcloud, and more
-- Supports many online radio/streams
-- Supports local files
-- Playlist support (both web/youtube, and local)
-
-___
-
-## Configuration
-
-- If you can, edit the Startup Variables before starting the bot, because otherwise it will fail to start.
-- Most settings found in `config.txt` can be edited via the Startup Variables. Advanced settings not listed can still be edited manually via the File Manager. Available Startup Variables will take precedent over manual edits.
+- 易于运行
+- 歌曲快速加载
+- 不需要外部密钥（除了 Discord 机器人令牌）
+- 流畅播放
+- 针对“DJ”角色的服务器专用设置，可对音乐进行审核
+- 简洁且美观的菜单
+- 支持多个网站，包括 YouTube、Soundcloud 等
+- 支持多种在线广播/直播
+- 支持本地文件
+- 播放列表支持（包括网页/YouTube和本地）
 
 ___
 
-## Server Ports
+## 配置
 
-There are no ports required for JMusicBot.
+- 如果可以的话，在启动机器人之前先编辑启动变量，否则启动失败。
+- `config.txt` 中的大多数设置都可以通过启动变量进行编辑。未列出的高级设置仍可通过文件管理器手动编辑。可用的启动变量优先于手动编辑。
+
 ___
 
-## Updating
+## 服务器端口
 
-Re-Installing the server via the panel will do the following:
+JMusicBot 不需要端口。
+___
 
-1. Update the bot to the latest version.
-2. Update the `config.txt` file to the latest version, and place the old one at `config.txt-old`.
-3. Any local songs will remain and not be touched.
+## 更新
+
+通过面板重新安装服务器将执行以下操作：
+
+1. 将机器人更新到最新版本。
+2. 将 `config.txt` 文件更新到最新版本，并将旧文件放在 `config.txt-old`。
+3. 任何本地歌曲都将保留，不会被触碰。

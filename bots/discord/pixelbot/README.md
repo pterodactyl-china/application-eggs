@@ -1,13 +1,13 @@
-# pixelbot
+# PixelBot
 
-## Their [Github](https://github.com/possatti/pixelbot)
+## 他们的 [Github](https://github.com/possatti/pixelbot)
 
-Bot for pixelcanvas.io
+pixelcanvas.io 机器人
 
-## Server Ports
+## 服务器端口
 
-There are no ports required for pixelbot
+PixelBot 不需要端口
 
-## Side notes
+## 附注
 
-This was to make sure the parkervcp/images:python 3 image worked.
+这样做是为了确保 parkervcp/images：Python 3 的镜像能正常工作。

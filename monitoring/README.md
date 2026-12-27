@@ -1,7 +1,7 @@
-# Monitoring
+# 监测
 
-## Loki
+## 洛基
 
 
-## Prometheus
+## 普罗米修斯
 

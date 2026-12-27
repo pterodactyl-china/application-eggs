@@ -5,13 +5,14 @@
         "version": "PTDL_v2"
     },
     "exported_at": "2024-06-01T19:44:04+00:00",
-    "name": "PhantomBot",
+    "name": "PhantomBot Twitch 机器人",
+    "name_en": "PhantomBot",
     "author": "mail@wuffy.eu",
-    "description": "PhantomBot is an actively developed open source interactive Twitch bot with a vibrant community that provides entertainment and moderation for your channel, allowing you to focus on what matters the most to you - your game and your viewers.",
+    "description": "PhantomBot 是持续开发的开源 Twitch 互动机器人，为频道提供娱乐与管理功能，让你专注于游戏与观众。",
     "features": null,
     "docker_images": {
-        "Java 16 [DEPRECATED]": "ghcr.io/pterodactyl/yolks:java_16",
-        "Java 19": "ghcr.io/pterodactyl/yolks:java_19"
+        "Java 16 [DEPRECATED]": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_16",
+        "Java 19": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_19"
     },
     "file_denylist": [],
     "startup": "java --add-opens java.base/java.lang=ALL-UNNAMED -Djava.security.policy=config/security -Dinteractive -Xms1m -Dfile.encoding=UTF-8 -jar PhantomBot.jar",
@@ -23,15 +24,15 @@
     },
     "scripts": {
         "installation": {
-            "container": "ghcr.io/pterodactyl/installers:debian_bookworm",
+            "container": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/installers:debian",
             "entrypoint": "bash",
-            "script": "#!/bin/bash\r\n# PhantomBot Installation Script\r\n#\r\n# Server Files: /mnt/server\r\napt update\r\napt -y --no-install-recommends install curl wget ca-certificates unzip\r\n\r\ncd /tmp\r\n\r\n# Fetching latest github release\r\nif [ -z \"${RELEASE_VERSION}\" ] || [ \"${RELEASE_VERSION}\" == \"master\" ]; then\r\n        echo -e \"Using latest Github Master version\"\r\n        DOWNLOAD_URL=https://raw.githubusercontent.com/PhantomBot/nightly-build/master/PhantomBot-nightly-lin.zip\r\nelse\r\n    if [ -z \"${RELEASE_VERSION}\" ] || [ \"${RELEASE_VERSION}\" == \"latest\" ]; then\r\n        echo -e \"Using latest release version\"\r\n        RELEASE_VERSION=$(curl -s \"https://api.github.com/repos/PhantomBot/PhantomBot/releases/latest\" | grep -e '\"tag_name\"' | sed -E 's/.*\"([^\"]+)\".*/\\1/' | sed 's/^.//')\r\n    fi\r\n    DOWNLOAD_URL=https://github.com/PhantomBot/PhantomBot/releases/download/v${RELEASE_VERSION}/PhantomBot-${RELEASE_VERSION}-lin.zip\r\n    echo -e \"${DOWNLOAD_URL}\"\r\nfi\r\n\r\n# Download files\r\ncd /mnt/server\r\nwget ${DOWNLOAD_URL} -O PhantomBot.zip\r\n\r\n# Unzip files and delete the archive\r\nunzip -o PhantomBot.zip\r\nrm PhantomBot.zip\r\n\r\n# Move unzipped files into the server folder and delete the folder \r\ncp -f -r ./PhantomBot-*/* /mnt/server/\r\nrm -rf PhantomBot-*/\r\n\r\n# Creating default config\r\nif [ ! -f /mnt/server/config/botlogin.txt ]; then\r\n    echo -e \"Creating config/botlogin.txt\"\r\n    cat \u003c\u003c EOF \u003e /mnt/server/config/botlogin.txt\r\n    #PhantomBot Configuration File\r\n    #\r\n    # Here is a list wiht all config values:\r\n    # https://community.phantom.bot/t/settings-for-botlogin-txt/78\r\n    #\r\n    apioauth=\r\n    baseport=\r\n    channel=\r\n    oauth=\r\n    owner=\r\n    panelpassword=\r\n    paneluser=\r\n    user=\r\n    youtubekey=\r\n    discord_token=\r\nEOF\r\nfi\r\necho \"install finished\""
+            "script": "#!\/bin\/bash\r\n# --- pterodactyl-china GitHub mirror auto-select ---\r\n# Set GITHUB_MIRROR to a mirror base (e.g. https:\/\/ghfast.top) or \"\" for direct.\r\nif [ -z \"${GITHUB_MIRROR+x}\" ]; then\r\n  GITHUB_MIRROR=\"\"\r\n  for _gm in https:\/\/ghfast.top https:\/\/ghproxy.net https:\/\/gh-proxy.com https:\/\/github.chenc.dev https:\/\/fastgit.cc https:\/\/gh.noki.icu https:\/\/cors.isteed.cc https:\/\/gh-proxy.org https:\/\/githubproxy.gohj99.site https:\/\/github.xxlab.tech \"\"; do\r\n    if [ -z \"$_gm\" ] || curl -fsSL --max-time 3 -o \/dev\/null \"${_gm}\/https:\/\/raw.githubusercontent.com\/pterodactyl-china\/game-eggs\/main\/README.md\" 2>\/dev\/null; then\r\n      GITHUB_MIRROR=\"$_gm\"; break\r\n    fi\r\n  done\r\nfi\r\nif [ -n \"$GITHUB_MIRROR\" ]; then\r\n  _pc_curl=\"$(command -v curl)\"\r\n  _pc_wget=\"$(command -v wget)\"\r\n  _pc_git=\"$(command -v git)\"\r\n  curl() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_curl\" \"${_a[@]}\"; }\r\n  wget() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*|https:\/\/raw.githubusercontent.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_wget\" \"${_a[@]}\"; }\r\n  git() { local _a=(); for _u in \"$@\"; do case \"$_u\" in https:\/\/github.com\/*) _a+=(\"${GITHUB_MIRROR%\/}\/$_u\");; *) _a+=(\"$_u\");; esac; done; \"$_pc_git\" \"${_a[@]}\"; }\r\nfi\r\n# --- end GitHub mirror auto-select ---\r\n# PhantomBot Installation Script\r\n#\r\n# Server Files: \/mnt\/server\r\napt update\r\napt -y --no-install-recommends install curl wget ca-certificates unzip\r\n\r\ncd \/tmp\r\n\r\n# Fetching latest github release\r\nif [ -z \"${RELEASE_VERSION}\" ] || [ \"${RELEASE_VERSION}\" == \"master\" ]; then\r\n        echo -e \"Using latest Github Master version\"\r\n        DOWNLOAD_URL=https:\/\/raw.githubusercontent.com\/PhantomBot\/nightly-build\/master\/PhantomBot-nightly-lin.zip\r\nelse\r\n    if [ -z \"${RELEASE_VERSION}\" ] || [ \"${RELEASE_VERSION}\" == \"latest\" ]; then\r\n        echo -e \"Using latest release version\"\r\n        RELEASE_VERSION=$(curl -s \"https:\/\/api.github.com\/repos\/PhantomBot\/PhantomBot\/releases\/latest\" | grep -e '\"tag_name\"' | sed -E 's\/.*\"([^\"]+)\".*\/\\1\/' | sed 's\/^.\/\/')\r\n    fi\r\n    DOWNLOAD_URL=https:\/\/github.com\/PhantomBot\/PhantomBot\/releases\/download\/v${RELEASE_VERSION}\/PhantomBot-${RELEASE_VERSION}-lin.zip\r\n    echo -e \"${DOWNLOAD_URL}\"\r\nfi\r\n\r\n# Download files\r\ncd \/mnt\/server\r\nwget ${DOWNLOAD_URL} -O PhantomBot.zip\r\n\r\n# Unzip files and delete the archive\r\nunzip -o PhantomBot.zip\r\nrm PhantomBot.zip\r\n\r\n# Move unzipped files into the server folder and delete the folder \r\ncp -f -r .\/PhantomBot-*\/* \/mnt\/server\/\r\nrm -rf PhantomBot-*\/\r\n\r\n# Creating default config\r\nif [ ! -f \/mnt\/server\/config\/botlogin.txt ]; then\r\n    echo -e \"Creating config\/botlogin.txt\"\r\n    cat << EOF > \/mnt\/server\/config\/botlogin.txt\r\n    #PhantomBot Configuration File\r\n    #\r\n    # Here is a list wiht all config values:\r\n    # https:\/\/community.phantom.bot\/t\/settings-for-botlogin-txt\/78\r\n    #\r\n    apioauth=\r\n    baseport=\r\n    channel=\r\n    oauth=\r\n    owner=\r\n    panelpassword=\r\n    paneluser=\r\n    user=\r\n    youtubekey=\r\n    discord_token=\r\nEOF\r\nfi\r\necho \"install finished\""
         }
     },
     "variables": [
         {
-            "name": "Version",
-            "description": "latest = Latest Stable\r\nmaster = latest Github\r\n3.9.0.7 = Latest known working with Java 16",
+            "name": "版本",
+            "description": "最新 = 最新稳定\r\nmaster = 最新 Github\r\n3.9.0.7 = 已知最新与 Java 16 相关的工作",
             "env_variable": "RELEASE_VERSION",
             "default_value": "latest",
             "user_viewable": true,
@@ -40,8 +41,8 @@
             "field_type": "text"
         },
         {
-            "name": "Twitch Channel Name",
-            "description": "Enter the Twitch channel name where the bot will connect to",
+            "name": "Twitch频道名称",
+            "description": "输入机器人将连接到的 Twitch 频道名称",
             "env_variable": "CHANNEL_NAME",
             "default_value": "",
             "user_viewable": true,
@@ -50,7 +51,7 @@
             "field_type": "text"
         },
         {
-            "name": "Channel Owner",
+            "name": "频道所有者",
             "description": "",
             "env_variable": "CHANNEL_OWNER",
             "default_value": "",
@@ -60,8 +61,8 @@
             "field_type": "text"
         },
         {
-            "name": "Bot Twitch Username",
-            "description": "Please enter the bot's Twitch username",
+            "name": "机器人 Twitch 用户名",
+            "description": "请输入机器人的 Twitch 用户名",
             "env_variable": "BOT_TWITCH_USERNAME",
             "default_value": "",
             "user_viewable": true,
@@ -70,8 +71,8 @@
             "field_type": "text"
         },
         {
-            "name": "Webpanel Username",
-            "description": "Please enter a custom username for the web panel",
+            "name": "Webpanel 用户名",
+            "description": "请为网页面板输入自定义用户名",
             "env_variable": "WEBPANEL_USERNAME",
             "default_value": "",
             "user_viewable": true,
@@ -80,8 +81,8 @@
             "field_type": "text"
         },
         {
-            "name": "Webpanel Password",
-            "description": "Please enter a custom password for the web panel",
+            "name": "Webpanel 密码",
+            "description": "请为网页面板输入自定义密码",
             "env_variable": "WEBPANEL_PASSWORD",
             "default_value": "",
             "user_viewable": true,
@@ -90,8 +91,8 @@
             "field_type": "text"
         },
         {
-            "name": "Youtube API Key",
-            "description": "https://phantombot.dev/guides/#guide=content/integrations/youtubesetup",
+            "name": "YouTube API 密钥",
+            "description": "https:\/\/phantombot.dev\/guides\/#guide=content\/integrations\/youtubesetup",
             "env_variable": "YOUTUBE_API_KEY",
             "default_value": "",
             "user_viewable": true,
@@ -100,8 +101,8 @@
             "field_type": "text"
         },
         {
-            "name": "Discord Bot Token",
-            "description": "https://phantombot.dev/guides/#guide=content/integrations/discordintegrationsetup",
+            "name": "Discord 机器人令牌",
+            "description": "https:\/\/phantombot.dev\/guides\/#guide=content\/integrations\/discordintegrationsetup",
             "env_variable": "DISCORD_BOT_TOKEN",
             "default_value": "",
             "user_viewable": true,

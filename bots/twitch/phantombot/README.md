@@ -1,13 +1,13 @@
-# PhantomBot
+# 幻影机器人
 
 [Website](https://phantombot.dev/)
 [GitHub](https://github.com/phantombot/PhantomBot)
-PhantomBot is an actively developed open source interactive Twitch bot with a vibrant community that provides entertainment and moderation for your channel, allowing you to focus on what matters the most to you - your game and your viewers.
+PhantomBot 是一款积极开发的开源互动 Twitch 机器人，拥有充满活力的社区，为您的频道提供娱乐和管理，让您专注于对您最重要的——游戏和观众。
 
-## Server Ports
+## 服务器端口
 
-1 port is required to run PhantomBot.
+运行 PhantomBot 需要 1 个端口。
 
-| Port                | default |
+|端口 |默认 |
 |---------------------|---------|
-| Web UI (HTTP Server)| 25000   |
+|Web UI（HTTP 服务器）|25000 |
