@@ -1,4 +1,4 @@
-# 幻影机器人
+# PhantomBot
 
 [Website](https://phantombot.dev/)
 [GitHub](https://github.com/phantombot/PhantomBot)

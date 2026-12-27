@@ -1,4 +1,4 @@
-# 吉泰亚
+# Gitea
 
 [Gitea](https://gitea.io/en-us/) 是一个社区管理的轻量级代码托管解决方案，用 Go 编写。该书以MIT许可协议出版。
 

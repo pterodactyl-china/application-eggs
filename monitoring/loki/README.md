@@ -1,4 +1,4 @@
-# 洛基
+# Grafana Loki
 
 ## 来自 [Loki](https://github.com/grafana/loki) GitHub 存储库
 

@@ -1,4 +1,4 @@
-# 帕克创
+# parkertron
 
 ## 他们的 [Github](https://github.com/parkervcp/parkertron)
 

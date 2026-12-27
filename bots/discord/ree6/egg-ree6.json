@@ -240,7 +240,7 @@
             "field_type": "text"
         },
         {
-            "name": "[开发者相关内容]数据库池大小",
+            "name": "[开发者]数据库池大小",
             "description": "数据库连接池大小！",
             "env_variable": "DATABASE_POOL",
             "default_value": "10",
@@ -310,7 +310,7 @@
             "field_type": "text"
         },
         {
-            "name": "[开发者相关内容]机器人所有者ID",
+            "name": "[开发者]机器人所有者ID",
             "description": "机器人所有者的身份证，这将在内部部分检查中使用。",
             "env_variable": "MISC_OWNER",
             "default_value": "321580743488831490",

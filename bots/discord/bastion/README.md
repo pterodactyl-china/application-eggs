@@ -1,4 +1,4 @@
-# 堡垒
+# Bastion
 
 ## 来自他们的 [Github](https://github.com/TheBastionBot/Bastion)
 

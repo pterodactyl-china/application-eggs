@@ -1,4 +1,4 @@
-# 普罗米修斯
+# Prometheus
 
 ## 来自 [Prometheus](https://github.com/prometheus/prometheus) GitHub 存储库
 

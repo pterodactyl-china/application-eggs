@@ -1,4 +1,4 @@
-# Yar
+# Yarr
 
 ## 来自他们的 [Github](https://github.com/nkanaev/yarr)
 

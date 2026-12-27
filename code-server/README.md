@@ -1,4 +1,4 @@
-# 代码服务器
+# code-server
 
 ## 来自 [Code-Server](https://github.com/cdr/code-server) GitHub
 

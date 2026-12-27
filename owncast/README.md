@@ -1,4 +1,4 @@
-# 自播节目
+# Owncast
 
 ## 摘自 [Owncast](https://owncast.online) 网站
 

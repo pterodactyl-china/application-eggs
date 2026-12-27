@@ -1,4 +1,4 @@
-# 游戏服务器观察者
+# Game Server Watcher
 
 ## 来自 [Github](https://github.com/a-sync/game-server-watcher#readme)
 一个简单的 Discord/telegram/Slack 机器人，可以托管在免费服务上，用来风格地监控你的游戏服务器和玩家。😎

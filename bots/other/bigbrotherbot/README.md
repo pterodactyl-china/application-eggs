@@ -1,4 +1,4 @@
-# 老大哥机器人
+# Big Brother Bot
 
 ## 来自他们的 [Github](https://github.com/BigBrotherBot/big-brother-bot)
 
