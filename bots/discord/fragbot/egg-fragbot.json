@@ -11,7 +11,7 @@
     "description": "fragforce 团队的 Discord 机器人。\r\n\r\n源码：https:\/\/github.com\/fragforce\/fragbot",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:alpine": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:alpine"
+        "ghcr.io\/pterodactyl\/yolks:alpine_tini": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:alpine"
     },
     "file_denylist": [],
     "startup": "./fragbot",

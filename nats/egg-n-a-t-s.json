@@ -11,7 +11,7 @@
     "description": "NATS 是面向万物互联的轻量级消息通信技术，支持跨云、本地、边缘与移动设备的安全通信；由一组可独立部署的开源产品组成，广泛用于微服务、边缘计算、移动与物联网场景。",
     "features": [],
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:alpine": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:alpine"
+        "ghcr.io\/pterodactyl\/yolks:alpine_tini": "registry.cn-shanghai.aliyuncs.com\/pterodactyl-china\/yolks:alpine"
     },
     "file_denylist": [],
     "startup": ".\/nats-server --port {{SERVER_PORT}} --store_dir $HOME\/data ${JETSTREAM:+-js} ${USERNAME:+--user \"{{USERNAME}}\"}  ${PASSWORD:+--pass \"{{PASSWORD}}\"}  ${AUTH_TOKEN:+--auth \"{{AUTH_TOKEN}}\"}",

@@ -11,7 +11,7 @@
     "description": "Owncast 是可自托管的直播与网页聊天服务器，可配合常见推流软件使用。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:debian"
+        "ghcr.io\/pterodactyl\/yolks:debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:debian"
     },
     "file_denylist": [],
     "startup": "./owncast -webserverport {{SERVER_PORT}} -rtmpport {{RTMP_PORT}} -streamkey {{STREAM_KEY}}",

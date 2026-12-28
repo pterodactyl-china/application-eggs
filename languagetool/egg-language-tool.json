@@ -11,7 +11,7 @@
     "description": "此预设安装 LanguageTool 服务端。LanguageTool 是支持英语、法语、德语、波兰语、俄语等 20 多种语言的开源语法校对软件，可发现普通拼写检查无法识别的错误。详见 https:\/\/languagetool.org。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_17": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_17"
+        "ghcr.io\/pterodactyl\/yolks:java_17": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_17"
     },
     "file_denylist": [],
     "startup": "java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port {{SERVER_PORT}} --allow-origin --public --config config.properties",

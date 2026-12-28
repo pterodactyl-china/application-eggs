@@ -11,7 +11,7 @@
     "description": "Big Brother Bot（B3）是完整的在线游戏服务器管理套件，主要用于反作弊与玩家管理，并提供更多扩展功能。\r\n\r\nhttps:\/\/github.com\/BigBrotherBot\/big-brother-bot",
     "features": null,
     "docker_images": {
-        "ghcr.nju.edu.cn/pterodactyl/yolks:python_2.7": "ghcr.nju.edu.cn/pterodactyl/yolks:python_2.7"
+        "ghcr.io\/pterodactyl\/yolks:python_2.7": "ghcr.nju.edu.cn/pterodactyl/yolks:python_2.7"
     },
     "file_denylist": [],
     "startup": "python b3_run.py",

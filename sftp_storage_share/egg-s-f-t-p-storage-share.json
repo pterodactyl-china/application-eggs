@@ -11,7 +11,7 @@
     "description": "利用 Pterodactyl 内置 SFTP 功能实现的私有存储共享「空」预设。所有者可添加子用户共享访问；「启动」服务器不会执行任何操作，保持关闭即可。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:alpine": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:alpine"
+        "ghcr.io\/pterodactyl\/yolks:alpine_tini": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:alpine"
     },
     "file_denylist": [],
     "startup": "echo -e \"\\n\\n\\033[0;31mThere is no need to start this server. The SFTP service is always running. Feel free to stop the server now.\\n\\t\\033[0;36m(Sub-users can be added via the Users tab to add/remove access to the share in real time)\\n\\n\"",

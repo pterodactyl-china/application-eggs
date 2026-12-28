@@ -11,7 +11,7 @@
     "description": "用 Python 编写的简易 Discord 机器人。\r\n\r\nhttps:\/\/github.com\/corpnewt\/CorpBot.py",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:python_3.8": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:python_3.8"
+        "ghcr.io\/pterodactyl\/yolks:python_3.8_debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:python_3.8"
     },
     "file_denylist": [],
     "startup": "/usr/local/bin/python Main.py",

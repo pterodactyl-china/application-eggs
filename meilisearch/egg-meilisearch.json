@@ -11,7 +11,7 @@
     "description": "极速搜索引擎，可轻松集成到应用、网站与工作流中。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": "./meilisearch --http-addr \"0.0.0.0:{{SERVER_PORT}}\"  --max-indexing-memory=\"{{SERVER_MEMORY}}mb\" $([ \"$NO_ANALYTICS\" -eq 1 ] \u0026\u0026 echo \"--no-analytics\")",

@@ -11,7 +11,7 @@
     "description": "Haste 是用 Node.js 编写的开源代码粘贴板服务，支持 Redis 或文件系统存储，也可轻松扩展其他存储后端。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18"
+        "ghcr.io\/pterodactyl\/yolks:nodejs_18_debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18"
     },
     "file_denylist": [],
     "startup": "npm start",

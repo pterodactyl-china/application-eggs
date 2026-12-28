@@ -11,7 +11,7 @@
     "description": "Elasticsearch 是分布式 RESTful 搜索与分析引擎，作为 Elastic Stack 的核心，集中存储数据以提供高速搜索、相关性调优与可扩展分析。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": "./bin/elasticsearch -E network.host=0.0.0.0 -E http.port={{SERVER_PORT}} -E discovery.type={{DISCOVERY_SEED_HOSTS}}",

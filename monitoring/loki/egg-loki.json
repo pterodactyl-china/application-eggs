@@ -11,7 +11,7 @@
     "description": "日志领域的 Prometheus。此预设仅部署 Loki 实例，通常还需 Promtail 等采集代理推送日志。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/loki-linux -config.file=loki-docker-config.yaml",

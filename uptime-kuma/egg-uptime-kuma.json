@@ -11,7 +11,7 @@
     "description": "Uptime Kuma 是易用的自托管服务可用性监控工具。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:apps_uptimekuma": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:apps_uptimekuma"
+        "ghcr.io\/pterodactyl\/apps:uptimekuma": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:apps_uptimekuma"
     },
     "file_denylist": [],
     "startup": "if [[ -d .git ]] \u0026\u0026 [[ {{AUTO_UPDATE}} == \"1\" ]]; then npm run setup; fi; /usr/local/bin/node /home/container/server/server.js --port={{SERVER_PORT}}",

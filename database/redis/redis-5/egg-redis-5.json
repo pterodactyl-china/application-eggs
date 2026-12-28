@@ -11,7 +11,7 @@
     "description": "Redis 是开源（BSD 许可）的内存数据结构存储，用作数据库、缓存与消息代理，支持字符串、哈希、列表、集合、有序集合、位图、HyperLogLog、地理空间索引与流等结构。",
     "features": null,
     "docker_images": {
-        "ghcr.nju.edu.cn\/pterodactyl\/yolks:redis_5": "ghcr.nju.edu.cn\/pterodactyl\/yolks:redis_5"
+        "ghcr.io\/pterodactyl\/yolks:redis_5": "ghcr.nju.edu.cn\/pterodactyl\/yolks:redis_5"
     },
     "file_denylist": [],
     "startup": "redis-server --bind 0.0.0.0 --port {{SERVER_PORT}} --requirepass {{SERVER_PASSWORD}} --maxmemory {{SERVER_MEMORY}}mb --daemonize yes && redis-cli -p {{SERVER_PORT}} -a {{SERVER_PASSWORD}} && redis-cli -p {{SERVER_PORT}} -a {{SERVER_PASSWORD}} shutdown save",

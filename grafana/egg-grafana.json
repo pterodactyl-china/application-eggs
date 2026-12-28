@@ -11,7 +11,7 @@
     "description": "开放可组合的可观测性与数据可视化平台，可展示来自 Prometheus、Loki、Elasticsearch、InfluxDB、Postgres 等数据源的指标、日志与链路追踪。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": "./bin/grafana server web",

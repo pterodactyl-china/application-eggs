@@ -11,7 +11,7 @@
     "description": "Yarr 是自托管的 RSS 订阅聚合器。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": "./yarr -addr 0.0.0.0:{{SERVER_PORT}} -auth=\"{{USERNAME}}:{{PASSWORD}}\" -db=./feed.sql",

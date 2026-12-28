@@ -11,7 +11,7 @@
     "description": "MinIO 是兼容 Amazon S3 的云对象存储服务，采用 Apache 2.0 许可，可存储图片、视频、日志、备份与容器镜像等非结构化数据，单个对象最大 5TB。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
+        "ghcr.io\/pterodactyl\/yolks:debian_bookworm": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:debian_bookworm"
     },
     "file_denylist": [],
     "startup": ".\/minio.sh",

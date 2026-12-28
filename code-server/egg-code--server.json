@@ -11,11 +11,11 @@
     "description": "在任意服务器上运行 VS Code，并通过浏览器访问。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_12": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_12",
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_14": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_14",
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_16": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_16",
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_17": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_17",
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18"
+        "ghcr.io\/pterodactyl\/yolks:nodejs_12_debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_12",
+        "ghcr.io\/pterodactyl\/yolks:nodejs_14_debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_14",
+        "ghcr.io\/pterodactyl\/yolks:nodejs_16_debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_16",
+        "ghcr.io\/pterodactyl\/yolks:nodejs_17_debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_17",
+        "ghcr.io\/pterodactyl\/yolks:nodejs_18_debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18"
     },
     "file_denylist": [],
     "startup": "sh .local/lib/code-server-{{VERSION}}/bin/code-server",

@@ -11,7 +11,7 @@
     "description": "Aoede 是一只直接从 Spotify 推流到 Discord 的音乐机器人，所有操作都在 Spotify 中完成。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:ubuntu": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:ubuntu"
+        "ghcr.io\/pterodactyl\/yolks:ubuntu": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:ubuntu"
     },
     "file_denylist": [],
     "startup": "./aoede",

@@ -11,11 +11,11 @@
     "description": "RabbitMQ 是功能丰富的多协议消息代理。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_22": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_22",
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_23": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_23",
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_24": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_24",
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_25": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_25",
-        "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_26": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_26"
+        "ghcr.io\/pterodactyl\/yolks:erlang_22": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_22",
+        "ghcr.io\/pterodactyl\/yolks:erlang_23": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_23",
+        "ghcr.io\/pterodactyl\/yolks:erlang_24": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_24",
+        "ghcr.io\/pterodactyl\/yolks:erlang_25": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_25",
+        "ghcr.io\/pterodactyl\/yolks:erlang_26": "registry.cn-shanghai.aliyuncs.com\/pterocn-eggs\/yolks:erlang_26"
     },
     "file_denylist": [],
     "startup": ".\/sbin\/rabbitmq-server",

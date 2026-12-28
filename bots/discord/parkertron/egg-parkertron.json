@@ -11,7 +11,7 @@
     "description": "由 Parkervcp 编写的聊天机器人 parkertron。\r\n\r\nhttps:\/\/github.com\/parkervcp\/parkertron",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:bot_parkertron": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:bot_parkertron"
+        "ghcr.io\/pterodactyl\/yolks:bot_parkertron": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:bot_parkertron"
     },
     "file_denylist": [],
     "startup": "./parkertron",

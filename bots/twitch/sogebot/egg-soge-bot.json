@@ -11,7 +11,7 @@
     "description": "sogeBot —— 基于 Node.js 的免费 Twitch 机器人。https:\/\/sogebot.xyz\/",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18"
+        "ghcr.io\/pterodactyl\/yolks:nodejs_18_debian": "registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:nodejs_18"
     },
     "file_denylist": [],
     "startup": "npm start",

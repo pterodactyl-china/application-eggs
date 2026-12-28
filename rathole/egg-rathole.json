@@ -11,7 +11,7 @@
     "description": "使用 Rust 编写的轻量高性能 NAT 穿透反向代理，可作为 frp 与 ngrok 的替代方案。",
     "features": null,
     "docker_images": {
-        "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:rust_latest": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:rust_latest"
+        "ghcr.io\/pterodactyl\/yolks:rust_latest": "registry.cn-shanghai.aliyuncs.com/pterocn-eggs/yolks:rust_latest"
     },
     "file_denylist": [],
     "startup": "./rathole server.toml",
