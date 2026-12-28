@@ -1,4 +1,4 @@
-# Prometheus
+# Prometheus 监控系统
 
 ## 来自 [Prometheus](https://github.com/prometheus/prometheus) GitHub 存储库
 

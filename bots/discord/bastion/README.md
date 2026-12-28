@@ -1,4 +1,4 @@
-# Bastion
+# Bastion Discord 多用途机器人
 
 ## 来自他们的 [Github](https://github.com/TheBastionBot/Bastion)
 

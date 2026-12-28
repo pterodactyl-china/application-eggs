@@ -1,4 +1,4 @@
-# Muse
+# Muse Discord 音乐机器人
 
 ### 作者 / 贡献者
 <!-- prettier-ignore-start -->

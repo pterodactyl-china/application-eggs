@@ -1,4 +1,4 @@
-# PhantomBot
+# PhantomBot Twitch 机器人
 
 [Website](https://phantombot.dev/)
 [GitHub](https://github.com/phantombot/PhantomBot)

@@ -1,4 +1,4 @@
-# Owncast
+# Owncast（自托管直播）
 
 ## 摘自 [Owncast](https://owncast.online) 网站
 

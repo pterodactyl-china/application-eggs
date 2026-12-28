@@ -1,4 +1,4 @@
-# Grafana Loki
+# Grafana Loki（日志聚合系统）
 
 ## 来自 [Loki](https://github.com/grafana/loki) GitHub 存储库
 

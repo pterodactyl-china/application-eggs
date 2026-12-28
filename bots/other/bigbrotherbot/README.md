@@ -1,4 +1,4 @@
-# Big Brother Bot
+# Big Brother Bot 游戏服务器管理工具
 
 ## 来自他们的 [Github](https://github.com/BigBrotherBot/big-brother-bot)
 

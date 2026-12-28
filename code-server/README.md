@@ -1,4 +1,4 @@
-# code-server
+# code-server（网页版 VS Code）
 
 ## 来自 [Code-Server](https://github.com/cdr/code-server) GitHub
 

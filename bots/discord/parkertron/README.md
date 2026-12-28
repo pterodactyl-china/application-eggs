@@ -1,4 +1,4 @@
-# parkertron
+# parkertron 聊天机器人
 
 ## 他们的 [Github](https://github.com/parkervcp/parkertron)
 
