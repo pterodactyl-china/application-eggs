@@ -30,7 +30,7 @@
     },
     "variables": [
         {
-            "name": "主钥匙",
+            "name": "主密钥",
             "description": "在生产环境中，至少 16 字节的主密钥是必填的\r\n设置实例的主密钥，自动保护除 GET \/health 外的所有路由。这意味着您需要有效的 API 密钥才能访问所有其他端点。",
             "env_variable": "MEILI_MASTER_KEY",
             "default_value": "",
